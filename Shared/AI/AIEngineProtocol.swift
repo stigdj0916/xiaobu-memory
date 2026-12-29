@@ -9,6 +9,8 @@ public struct AIEngineSettings: Codable, Hashable, Sendable {
     public var modelName: String
     public var enablePrivacyRedactionInHybrid: Bool
     public var autoStartLiveActivityForCodes: Bool
+    public var allowSourceLinkDeepFetch: Bool
+    public var customMediaParserEndpoint: String
 
     public init(
         mode: AIEngineMode = .hybrid,
@@ -16,7 +18,9 @@ public struct AIEngineSettings: Codable, Hashable, Sendable {
         baseURL: String = CloudProviderPreset.deepseek.defaultBaseURL,
         modelName: String = CloudProviderPreset.deepseek.defaultModelName,
         enablePrivacyRedactionInHybrid: Bool = true,
-        autoStartLiveActivityForCodes: Bool = true
+        autoStartLiveActivityForCodes: Bool = true,
+        allowSourceLinkDeepFetch: Bool = true,
+        customMediaParserEndpoint: String = ""
     ) {
         self.mode = mode
         self.cloudPreset = cloudPreset
@@ -24,6 +28,20 @@ public struct AIEngineSettings: Codable, Hashable, Sendable {
         self.modelName = modelName
         self.enablePrivacyRedactionInHybrid = enablePrivacyRedactionInHybrid
         self.autoStartLiveActivityForCodes = autoStartLiveActivityForCodes
+        self.allowSourceLinkDeepFetch = allowSourceLinkDeepFetch
+        self.customMediaParserEndpoint = customMediaParserEndpoint
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.mode = try c.decodeIfPresent(AIEngineMode.self, forKey: .mode) ?? .hybrid
+        self.cloudPreset = try c.decodeIfPresent(CloudProviderPreset.self, forKey: .cloudPreset) ?? .deepseek
+        self.baseURL = try c.decodeIfPresent(String.self, forKey: .baseURL) ?? CloudProviderPreset.deepseek.defaultBaseURL
+        self.modelName = try c.decodeIfPresent(String.self, forKey: .modelName) ?? CloudProviderPreset.deepseek.defaultModelName
+        self.enablePrivacyRedactionInHybrid = try c.decodeIfPresent(Bool.self, forKey: .enablePrivacyRedactionInHybrid) ?? true
+        self.autoStartLiveActivityForCodes = try c.decodeIfPresent(Bool.self, forKey: .autoStartLiveActivityForCodes) ?? true
+        self.allowSourceLinkDeepFetch = try c.decodeIfPresent(Bool.self, forKey: .allowSourceLinkDeepFetch) ?? true
+        self.customMediaParserEndpoint = try c.decodeIfPresent(String.self, forKey: .customMediaParserEndpoint) ?? ""
     }
 
     public mutating func applyPreset(_ preset: CloudProviderPreset) {
@@ -83,12 +101,17 @@ public struct MemoryAnalysisOutput: Sendable {
     public var engineUsed: AIEngineMode
     public var wasPrivacyRedacted: Bool
     public var pipelineNote: String
+    public var resolvedSourceURL: String?
 
     public var pickup: PickupCodePayload?
     public var bill: BillPayload?
     public var schedule: SchedulePayload?
     public var video: VideoSummaryPayload?
     public var contact: ContactPayload?
+    public var place: PlaceOrDealPayload?
+    public var product: ProductPayload?
+    public var sourceMeta: SourceFetchMetadata?
+    public var downloadedImages: [Data]
     public var todos: [TodoCheckItem]
 
     public init(
@@ -103,11 +126,16 @@ public struct MemoryAnalysisOutput: Sendable {
         engineUsed: AIEngineMode,
         wasPrivacyRedacted: Bool = false,
         pipelineNote: String = "",
+        resolvedSourceURL: String? = nil,
         pickup: PickupCodePayload? = nil,
         bill: BillPayload? = nil,
         schedule: SchedulePayload? = nil,
         video: VideoSummaryPayload? = nil,
         contact: ContactPayload? = nil,
+        place: PlaceOrDealPayload? = nil,
+        product: ProductPayload? = nil,
+        sourceMeta: SourceFetchMetadata? = nil,
+        downloadedImages: [Data] = [],
         todos: [TodoCheckItem] = []
     ) {
         self.title = title
@@ -121,11 +149,16 @@ public struct MemoryAnalysisOutput: Sendable {
         self.engineUsed = engineUsed
         self.wasPrivacyRedacted = wasPrivacyRedacted
         self.pipelineNote = pipelineNote
+        self.resolvedSourceURL = resolvedSourceURL
         self.pickup = pickup
         self.bill = bill
         self.schedule = schedule
         self.video = video
         self.contact = contact
+        self.place = place
+        self.product = product
+        self.sourceMeta = sourceMeta
+        self.downloadedImages = downloadedImages
         self.todos = todos
     }
 }

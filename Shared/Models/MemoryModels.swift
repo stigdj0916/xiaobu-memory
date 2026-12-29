@@ -10,6 +10,8 @@ public enum MemoryCategory: String, Codable, CaseIterable, Identifiable, Sendabl
     case video
     case voice
     case contact
+    case place
+    case product
 
     public var id: String { rawValue }
 
@@ -22,6 +24,8 @@ public enum MemoryCategory: String, Codable, CaseIterable, Identifiable, Sendabl
         case .video: return "视频摘要"
         case .voice: return "随口记"
         case .contact: return "联系人"
+        case .place: return "探店地点"
+        case .product: return "商品好物"
         }
     }
 
@@ -34,6 +38,8 @@ public enum MemoryCategory: String, Codable, CaseIterable, Identifiable, Sendabl
         case .video: return "视频"
         case .voice: return "随口"
         case .contact: return "名片"
+        case .place: return "探店"
+        case .product: return "好物"
         }
     }
 
@@ -46,6 +52,8 @@ public enum MemoryCategory: String, Codable, CaseIterable, Identifiable, Sendabl
         case .video: return "play.rectangle.fill"
         case .voice: return "waveform.circle.fill"
         case .contact: return "person.crop.rectangle.fill"
+        case .place: return "mappin.and.ellipse"
+        case .product: return "bag.fill"
         }
     }
 
@@ -58,6 +66,8 @@ public enum MemoryCategory: String, Codable, CaseIterable, Identifiable, Sendabl
         case .video: return "#EF4444"
         case .voice: return "#06B6D4"
         case .contact: return "#EC4899"
+        case .place: return "#F97316"
+        case .product: return "#E11D48"
         }
     }
 }
@@ -288,12 +298,20 @@ public struct SchedulePayload: Codable, Hashable, Sendable {
 public struct VideoChapter: Identifiable, Codable, Hashable, Sendable {
     public var id: UUID
     public var timestamp: String
+    public var seconds: Int?
     public var heading: String
     public var summary: String
 
-    public init(id: UUID = UUID(), timestamp: String, heading: String, summary: String) {
+    public init(
+        id: UUID = UUID(),
+        timestamp: String,
+        seconds: Int? = nil,
+        heading: String,
+        summary: String
+    ) {
         self.id = id
         self.timestamp = timestamp
+        self.seconds = seconds
         self.heading = heading
         self.summary = summary
     }
@@ -302,12 +320,100 @@ public struct VideoChapter: Identifiable, Codable, Hashable, Sendable {
 public struct VideoSummaryPayload: Codable, Hashable, Sendable {
     public var platform: String
     public var durationText: String?
+    public var author: String?
+    public var fullTranscript: String?
+    public var bvid: String?
     public var chapters: [VideoChapter]
 
-    public init(platform: String, durationText: String? = nil, chapters: [VideoChapter]) {
+    public init(
+        platform: String,
+        durationText: String? = nil,
+        author: String? = nil,
+        fullTranscript: String? = nil,
+        bvid: String? = nil,
+        chapters: [VideoChapter]
+    ) {
         self.platform = platform
         self.durationText = durationText
+        self.author = author
+        self.fullTranscript = fullTranscript
+        self.bvid = bvid
         self.chapters = chapters
+    }
+}
+
+public struct PlaceOrDealPayload: Codable, Hashable, Sendable {
+    public var shopName: String
+    public var platformName: String
+    public var rating: Double?
+    public var priceText: String?
+    public var address: String?
+    public var businessHours: String?
+    public var highlights: [String]
+
+    public init(
+        shopName: String,
+        platformName: String,
+        rating: Double? = nil,
+        priceText: String? = nil,
+        address: String? = nil,
+        businessHours: String? = nil,
+        highlights: [String] = []
+    ) {
+        self.shopName = shopName
+        self.platformName = platformName
+        self.rating = rating
+        self.priceText = priceText
+        self.address = address
+        self.businessHours = businessHours
+        self.highlights = highlights
+    }
+}
+
+public struct ProductPayload: Codable, Hashable, Sendable {
+    public var productName: String
+    public var priceText: String?
+    public var shopName: String?
+    public var platformName: String
+    public var specsOrPromo: String?
+
+    public init(
+        productName: String,
+        priceText: String? = nil,
+        shopName: String? = nil,
+        platformName: String,
+        specsOrPromo: String? = nil
+    ) {
+        self.productName = productName
+        self.priceText = priceText
+        self.shopName = shopName
+        self.platformName = platformName
+        self.specsOrPromo = specsOrPromo
+    }
+}
+
+public struct SourceFetchMetadata: Codable, Hashable, Sendable {
+    public var platformRaw: String?
+    public var authorName: String?
+    public var isFullContentFetched: Bool
+    public var fetchedImageCount: Int
+    public var fetchMethodDescription: String
+    public var deepLinkURL: String?
+
+    public init(
+        platformRaw: String? = nil,
+        authorName: String? = nil,
+        isFullContentFetched: Bool = false,
+        fetchedImageCount: Int = 0,
+        fetchMethodDescription: String,
+        deepLinkURL: String? = nil
+    ) {
+        self.platformRaw = platformRaw
+        self.authorName = authorName
+        self.isFullContentFetched = isFullContentFetched
+        self.fetchedImageCount = fetchedImageCount
+        self.fetchMethodDescription = fetchMethodDescription
+        self.deepLinkURL = deepLinkURL
     }
 }
 
@@ -361,6 +467,9 @@ public struct MemoryItem: Identifiable, Codable, Hashable, Sendable {
     public var schedule: SchedulePayload?
     public var video: VideoSummaryPayload?
     public var contact: ContactPayload?
+    public var place: PlaceOrDealPayload?
+    public var product: ProductPayload?
+    public var sourceMeta: SourceFetchMetadata?
     public var todos: [TodoCheckItem]
 
     public init(
@@ -384,6 +493,9 @@ public struct MemoryItem: Identifiable, Codable, Hashable, Sendable {
         schedule: SchedulePayload? = nil,
         video: VideoSummaryPayload? = nil,
         contact: ContactPayload? = nil,
+        place: PlaceOrDealPayload? = nil,
+        product: ProductPayload? = nil,
+        sourceMeta: SourceFetchMetadata? = nil,
         todos: [TodoCheckItem] = []
     ) {
         self.id = id
@@ -406,6 +518,9 @@ public struct MemoryItem: Identifiable, Codable, Hashable, Sendable {
         self.schedule = schedule
         self.video = video
         self.contact = contact
+        self.place = place
+        self.product = product
+        self.sourceMeta = sourceMeta
         self.todos = todos
     }
 }

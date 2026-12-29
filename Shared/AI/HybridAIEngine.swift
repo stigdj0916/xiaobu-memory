@@ -70,15 +70,20 @@ public final class HybridAIEngine: MemoryAIEngine, @unchecked Sendable {
             cloudResult.engineUsed = .hybrid
             cloudResult.wasPrivacyRedacted = wasRedacted
             cloudResult.rawContent = localResult.rawContent
+            cloudResult.resolvedSourceURL = localResult.resolvedSourceURL ?? cloudResult.resolvedSourceURL
+            cloudResult.downloadedImages = localResult.downloadedImages
+            cloudResult.sourceMeta = localResult.sourceMeta ?? cloudResult.sourceMeta
             if cloudResult.pickup == nil { cloudResult.pickup = localResult.pickup }
             if cloudResult.bill == nil { cloudResult.bill = localResult.bill }
             if cloudResult.schedule == nil { cloudResult.schedule = localResult.schedule }
             if cloudResult.contact == nil { cloudResult.contact = localResult.contact }
             if cloudResult.video == nil { cloudResult.video = localResult.video }
+            if cloudResult.place == nil { cloudResult.place = localResult.place }
+            if cloudResult.product == nil { cloudResult.product = localResult.product }
             if cloudResult.todos.isEmpty { cloudResult.todos = localResult.todos }
 
             let privacyTag = wasRedacted ? "脱敏(\(redactedLabels.joined(separator: "、"))) → " : ""
-            cloudResult.pipelineNote = "端侧 OCR → \(privacyTag)\(settings.cloudPreset.displayName) 深度摘要"
+            cloudResult.pipelineNote = "端侧 OCR/回源抓取 → \(privacyTag)\(settings.cloudPreset.displayName) 深度摘要"
             return cloudResult
         } catch {
             // 网络异常时无感回退至端侧结果，保证闪记永不失败

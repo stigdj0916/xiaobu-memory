@@ -86,7 +86,14 @@ struct MemoriesHomeView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("\(viewModel.memories.count) 条记忆")
+                NavigationLink {
+                    SupportedAppsMatrixView()
+                } label: {
+                    Label("25款支持应用", systemImage: "square.grid.3x3.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color(hex: "#6366F1"))
+                }
+                Text("· \(viewModel.memories.count) 条")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -224,6 +231,9 @@ struct MemoryCardRow: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 8) {
                 MemoryBadgeView(text: item.category.title, icon: item.category.systemImage, color: item.category.accentColor)
+                if item.sourceMeta?.isFullContentFetched == true {
+                    MemoryBadgeView(text: "全文", icon: "checkmark.seal.fill", color: Color(hex: "#10B981"))
+                }
                 if item.wasPrivacyRedacted {
                     MemoryBadgeView(text: "已脱敏", icon: "checkmark.shield.fill", color: .green)
                 }
@@ -266,6 +276,25 @@ struct MemoryCardRow: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(Color(hex: "#10B981").opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                } else if let rating = item.place?.rating {
+                    VStack(spacing: 1) {
+                        Text(String(format: "%.1f分", rating))
+                            .font(.subheadline.weight(.heavy).monospacedDigit())
+                            .foregroundStyle(Color(hex: "#F97316"))
+                        Text("探店")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 6)
+                    .background(Color(hex: "#F97316").opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                } else if let price = item.product?.priceText {
+                    Text(price)
+                        .font(.subheadline.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Color(hex: "#E11D48"))
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 6)
+                        .background(Color(hex: "#E11D48").opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
                 }
             }
 

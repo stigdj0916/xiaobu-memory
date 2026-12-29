@@ -1,8 +1,10 @@
 import SwiftUI
 import Charts
+import UniformTypeIdentifiers
 
 struct CollectionDetailView: View {
     @EnvironmentObject private var viewModel: MemoryStoreViewModel
+    @State private var isImportingCSV = false
     let collectionID: UUID
 
     private var collection: MemoryCollection? {
@@ -48,6 +50,19 @@ struct CollectionDetailView: View {
                 .background(Color(.systemGroupedBackground))
                 .navigationTitle(col.name)
                 .navigationBarTitleDisplayMode(.inline)
+                .fileImporter(
+                    isPresented: $isImportingCSV,
+                    allowedContentTypes: [.commaSeparatedText, .plainText],
+                    allowsMultipleSelection: false
+                ) { result in
+                    if case .success(let urls) = result, let url = urls.first {
+                        let accessed = url.startAccessingSecurityScopedResource()
+                        defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+                        if let csv = try? String(contentsOf: url, encoding: .utf8) {
+                            viewModel.importBillCSV(csv)
+                        }
+                    }
+                }
             } else {
                 ContentUnavailableView("合集不存在", systemImage: "folder.badge.questionmark")
             }
@@ -134,7 +149,7 @@ struct CollectionDetailView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("账单消费统计")
+                    Text("账单消费统计（11 类精细分类）")
                         .font(.headline)
                     Text("共 \(bills.count) 笔 · 预算 ¥\(String(format: "%.0f", viewModel.persona.spendingMonthlyBudget))")
                         .font(.caption)
@@ -155,7 +170,28 @@ struct CollectionDetailView: View {
                     .foregroundStyle(Color(hex: "#10B981").gradient)
                     .cornerRadius(6)
                 }
-                .frame(height: max(120, CGFloat(slices.count) * 38))
+                .frame(height: max(120, CGFloat(slices.count) * 34))
+            }
+
+            HStack(spacing: 10) {
+                Button {
+                    isImportingCSV = true
+                } label: {
+                    Label("导入微信/支付宝 CSV", systemImage: "square.and.arrow.down")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color(hex: "#10B981"))
+
+                Button {
+                    viewModel.importSampleBillCSV()
+                } label: {
+                    Label("体验示例账单", systemImage: "sparkles")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
             }
         }
         .padding(16)

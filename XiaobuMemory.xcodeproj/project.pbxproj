@@ -23,6 +23,7 @@
 		E95B9C943DB9ED5C286EC76F /* MemoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */; };
 		A78D7F1F02DC58B57BFF952D /* SettingsAndEngineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 732371297C127AECB04E58DF /* SettingsAndEngineView.swift */; };
 		877AE39C42A60D909A80D7F2 /* ShortcutSetupGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */; };
+		EC596DC6B0BAF66871C5D3AE /* SupportedAppsMatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44DD3321CEC3D82FB4461C79 /* SupportedAppsMatrixView.swift */; };
 		38182B18555851EB544F74CC /* XiaobuMemoryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC6DBE08F9DEC2EA8E12BA1 /* XiaobuMemoryApp.swift */; };
 		6F40F23F6A5183E121A1F4B1 /* AIEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */; };
 		B930968E4D0AB815BEF58833 /* AIEngineRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */; };
@@ -31,6 +32,9 @@
 		C6F58C803CEF49691D86B87F /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
 		990A1A2A348B602EE3482265 /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
 		A5728C1D3E4B84F74CB15F8A /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		4A5BA232C59066F57839DAD1 /* BillStatementImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB4C7704A0B145F91DC8F91 /* BillStatementImporter.swift */; };
+		289607F18D522D832AED6A28 /* DeepContentExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41401739BE2D90D14144925 /* DeepContentExtractor.swift */; };
+		80252B1A088B83D76946535C /* SupportedPlatforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B19D23D55E2CAE74C542990 /* SupportedPlatforms.swift */; };
 		8BCD0974ED35ABA2F97D7CDE /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
 		40E819BDB21F63186786D58C /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
 		DEFC16B1EEE5A7C44A67C5DD /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
@@ -43,6 +47,9 @@
 		187375BB100476D9B57F5181 /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
 		EBAC643FC08389B7B70017C5 /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
 		2785382DBFC5C5D5674FA5BB /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		2F9D25A3BCB53F37AC8C8F2D /* BillStatementImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB4C7704A0B145F91DC8F91 /* BillStatementImporter.swift */; };
+		08ED2B7D4A789C443C3DC1FB /* DeepContentExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41401739BE2D90D14144925 /* DeepContentExtractor.swift */; };
+		6F4C3A5D8B4A5A1E2A72A4B3 /* SupportedPlatforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B19D23D55E2CAE74C542990 /* SupportedPlatforms.swift */; };
 		F0435DDBD1E3348460D628DF /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
 		16A66630C3BBD1957DDE906D /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
 		319A10108824854A1316330F /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
@@ -57,10 +64,14 @@
 		402D8140FD05AAE124741333 /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
 		37F8E36A96DD0A46418C8EDF /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
 		6DE6729DBD072C9514F6EDA1 /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		14DD6DC9880AD433402C1D62 /* BillStatementImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB4C7704A0B145F91DC8F91 /* BillStatementImporter.swift */; };
+		9DE6CDE2776267464FF7E27F /* DeepContentExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41401739BE2D90D14144925 /* DeepContentExtractor.swift */; };
+		E00FA2FD55D2C76CF425FCFE /* SupportedPlatforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B19D23D55E2CAE74C542990 /* SupportedPlatforms.swift */; };
 		4BABB683786E588607449466 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
 		1DC42173FE04C30AE9C94775 /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
 		9B3AC4CC3D70B75CD48FA495 /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
 		70420EEAAAD342FEADDEAA3A /* ColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6687A0D1AA8AA29052DF280A /* ColorHex.swift */; };
+		75DDEAAD65AB5C5128931AE8 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E357F72BA8E482B8E4399EE4 /* AppIntents.framework */; };
 		3EC1E52A12EB98B4A033D839 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 44139D45A9609BE1FA41A363 /* Assets.xcassets */; };
 		614FB1DCE87F24FB44A706FD /* XiaobuShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D30F39D6A8B3FE54E8EAFB52 /* XiaobuWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -106,6 +117,9 @@
 		9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceAIEngine.swift; sourceTree = "<group>"; };
 		8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryLiveActivityAttributes.swift; sourceTree = "<group>"; };
 		3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryModels.swift; sourceTree = "<group>"; };
+		EAB4C7704A0B145F91DC8F91 /* BillStatementImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillStatementImporter.swift; sourceTree = "<group>"; };
+		C41401739BE2D90D14144925 /* DeepContentExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepContentExtractor.swift; sourceTree = "<group>"; };
+		6B19D23D55E2CAE74C542990 /* SupportedPlatforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedPlatforms.swift; sourceTree = "<group>"; };
 		E51A57D366F27B0FC7B3F71A /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyRedactor.swift; sourceTree = "<group>"; };
 		8C99344F5375CEEE19384614 /* AppGroupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroupStore.swift; sourceTree = "<group>"; };
@@ -126,11 +140,13 @@
 		A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryDetailView.swift; sourceTree = "<group>"; };
 		732371297C127AECB04E58DF /* SettingsAndEngineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAndEngineView.swift; sourceTree = "<group>"; };
 		48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSetupGuideView.swift; sourceTree = "<group>"; };
+		44DD3321CEC3D82FB4461C79 /* SupportedAppsMatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedAppsMatrixView.swift; sourceTree = "<group>"; };
 		AEC6DBE08F9DEC2EA8E12BA1 /* XiaobuMemoryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuMemoryApp.swift; sourceTree = "<group>"; };
 		910A0926A1B0D0EBC7F7065A /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		8BBEF10E46BFB6790140F24A /* PickupCodeLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupCodeLiveActivity.swift; sourceTree = "<group>"; };
 		A7CD4B8A67829C87FD802494 /* XiaobuSuggestionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuSuggestionWidget.swift; sourceTree = "<group>"; };
 		DCB1CCC2D81BCECAAAECBB26 /* XiaobuWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuWidgetBundle.swift; sourceTree = "<group>"; };
+		E357F72BA8E482B8E4399EE4 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
 		1C996C39F4AAEF73B8FEB528 /* XiaobuMemory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XiaobuMemory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XiaobuShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XiaobuWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -148,6 +164,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				75DDEAAD65AB5C5128931AE8 /* AppIntents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -175,8 +192,17 @@
 				CB8448781E91830EC51BEA88 /* XiaobuMemory */,
 				042618F5DE6B64BD354AFA95 /* XiaobuShareExtension */,
 				90169B4A7943FF7916385B64 /* XiaobuWidgetExtension */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
 				5151B46607EBC8890D8DFCC2 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E357F72BA8E482B8E4399EE4 /* AppIntents.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		5151B46607EBC8890D8DFCC2 /* Products */ = {
@@ -195,6 +221,7 @@
 				0CE0212E5F63B714464FDA36 /* AI */,
 				75700BBBDA56F0CCC47C9473 /* LiveActivity */,
 				8D2B5F8DBA7BD59AD4ECAD99 /* Models */,
+				843CBD272BEA39E052FC7AFA /* Platforms */,
 				233145D92A2CE282CC751679 /* Security */,
 				9E0484BBB0899195A8CA7673 /* Storage */,
 				A6EE4EB737A0E4B5866E112A /* Utils */,
@@ -228,6 +255,16 @@
 				3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		843CBD272BEA39E052FC7AFA /* Platforms */ = {
+			isa = PBXGroup;
+			children = (
+				EAB4C7704A0B145F91DC8F91 /* BillStatementImporter.swift */,
+				C41401739BE2D90D14144925 /* DeepContentExtractor.swift */,
+				6B19D23D55E2CAE74C542990 /* SupportedPlatforms.swift */,
+			);
+			path = Platforms;
 			sourceTree = "<group>";
 		};
 		233145D92A2CE282CC751679 /* Security */ = {
@@ -310,6 +347,7 @@
 				A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */,
 				732371297C127AECB04E58DF /* SettingsAndEngineView.swift */,
 				48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */,
+				44DD3321CEC3D82FB4461C79 /* SupportedAppsMatrixView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -481,6 +519,7 @@
 				E95B9C943DB9ED5C286EC76F /* MemoryDetailView.swift in Sources */,
 				A78D7F1F02DC58B57BFF952D /* SettingsAndEngineView.swift in Sources */,
 				877AE39C42A60D909A80D7F2 /* ShortcutSetupGuideView.swift in Sources */,
+				EC596DC6B0BAF66871C5D3AE /* SupportedAppsMatrixView.swift in Sources */,
 				38182B18555851EB544F74CC /* XiaobuMemoryApp.swift in Sources */,
 				6F40F23F6A5183E121A1F4B1 /* AIEngineProtocol.swift in Sources */,
 				B930968E4D0AB815BEF58833 /* AIEngineRouter.swift in Sources */,
@@ -489,6 +528,9 @@
 				C6F58C803CEF49691D86B87F /* OnDeviceAIEngine.swift in Sources */,
 				990A1A2A348B602EE3482265 /* MemoryLiveActivityAttributes.swift in Sources */,
 				A5728C1D3E4B84F74CB15F8A /* MemoryModels.swift in Sources */,
+				4A5BA232C59066F57839DAD1 /* BillStatementImporter.swift in Sources */,
+				289607F18D522D832AED6A28 /* DeepContentExtractor.swift in Sources */,
+				80252B1A088B83D76946535C /* SupportedPlatforms.swift in Sources */,
 				8BCD0974ED35ABA2F97D7CDE /* KeychainService.swift in Sources */,
 				40E819BDB21F63186786D58C /* PrivacyRedactor.swift in Sources */,
 				DEFC16B1EEE5A7C44A67C5DD /* AppGroupStore.swift in Sources */,
@@ -508,6 +550,9 @@
 				187375BB100476D9B57F5181 /* OnDeviceAIEngine.swift in Sources */,
 				EBAC643FC08389B7B70017C5 /* MemoryLiveActivityAttributes.swift in Sources */,
 				2785382DBFC5C5D5674FA5BB /* MemoryModels.swift in Sources */,
+				2F9D25A3BCB53F37AC8C8F2D /* BillStatementImporter.swift in Sources */,
+				08ED2B7D4A789C443C3DC1FB /* DeepContentExtractor.swift in Sources */,
+				6F4C3A5D8B4A5A1E2A72A4B3 /* SupportedPlatforms.swift in Sources */,
 				F0435DDBD1E3348460D628DF /* KeychainService.swift in Sources */,
 				16A66630C3BBD1957DDE906D /* PrivacyRedactor.swift in Sources */,
 				319A10108824854A1316330F /* AppGroupStore.swift in Sources */,
@@ -529,6 +574,9 @@
 				402D8140FD05AAE124741333 /* OnDeviceAIEngine.swift in Sources */,
 				37F8E36A96DD0A46418C8EDF /* MemoryLiveActivityAttributes.swift in Sources */,
 				6DE6729DBD072C9514F6EDA1 /* MemoryModels.swift in Sources */,
+				14DD6DC9880AD433402C1D62 /* BillStatementImporter.swift in Sources */,
+				9DE6CDE2776267464FF7E27F /* DeepContentExtractor.swift in Sources */,
+				E00FA2FD55D2C76CF425FCFE /* SupportedPlatforms.swift in Sources */,
 				4BABB683786E588607449466 /* KeychainService.swift in Sources */,
 				1DC42173FE04C30AE9C94775 /* PrivacyRedactor.swift in Sources */,
 				9B3AC4CC3D70B75CD48FA495 /* AppGroupStore.swift in Sources */,

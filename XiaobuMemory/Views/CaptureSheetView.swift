@@ -171,6 +171,31 @@ struct CaptureSheetView: View {
                         .disabled(viewModel.isProcessingCapture)
                     }
                 }
+
+                NavigationLink {
+                    SupportedAppsMatrixView()
+                } label: {
+                    HStack {
+                        Image(systemName: "square.grid.3x3.fill")
+                            .foregroundStyle(Color(hex: "#6366F1"))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("查看 25 款支持应用与原帖全文抓取演示")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                            Text("小红书 · 抖音 · B站 · 微信公众号 · 美团 · 大众点评 · 淘宝 · 12306")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(12)
+                    .fluidCard(cornerRadius: 14)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -179,18 +204,19 @@ struct CaptureSheetView: View {
         VStack(alignment: .leading, spacing: 12) {
             PhotosPicker(
                 selection: $pickerItems,
-                maxSelectionCount: 6,
+                maxSelectionCount: 9,
                 matching: .images
             ) {
                 VStack(spacing: 8) {
                     Image(systemName: "photo.badge.plus.fill")
                         .font(.largeTitle)
                         .foregroundStyle(Color(hex: "#6366F1"))
-                    Text(pickedImagesData.isEmpty ? "选择屏幕截图或多图帖子（最多 6 张）" : "已选择 \(pickedImagesData.count) 张图片，点击更换")
+                    Text(pickedImagesData.isEmpty ? "选择屏幕截图或多图帖子（最多 9 张）" : "已选择 \(pickedImagesData.count) 张图片，点击更换")
                         .font(.subheadline.weight(.semibold))
-                    Text("端侧自动 Vision OCR 提取文字；纯云端多模态直传识别")
+                    Text("多张连续滚动截图自动重叠去重拼接 · 自动识别截屏内二维码链接回源")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 28)

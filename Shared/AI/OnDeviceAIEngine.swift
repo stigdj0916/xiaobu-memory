@@ -18,7 +18,7 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
 
     public func extractText(from images: [Data]) async -> (fullText: String, prominentLine: String?) {
         #if canImport(Vision) && canImport(UIKit)
-        var allLines: [String] = []
+        var pageTexts: [String] = []
         var bestProminent: (text: String, height: CGFloat)? = nil
 
         for data in images {
@@ -26,14 +26,18 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 continue
             }
             let result = await recognizeText(in: cgImage)
-            allLines.append(contentsOf: result.lines)
+            if !result.lines.isEmpty {
+                pageTexts.append(result.lines.joined(separator: "\n"))
+            }
             if let candidate = result.prominent {
                 if bestProminent == nil || candidate.height > (bestProminent?.height ?? 0) {
                     bestProminent = candidate
                 }
             }
         }
-        return (allLines.joined(separator: "\n"), bestProminent?.text)
+        // 多张连续滚动截图自动重叠去重拼接
+        let stitched = VisionBarcodeAndStitchHelper.stitchOCRTexts(pageTexts)
+        return (stitched, bestProminent?.text)
         #else
         return ("", nil)
         #endif
@@ -81,20 +85,31 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
         collections: [MemoryCollection]
     ) async throws -> MemoryAnalysisOutput {
         let ocrResult = await extractText(from: input.allImages)
-        let combinedParts = [input.text.trimmingCharacters(in: .whitespacesAndNewlines), ocrResult.fullText]
-            .filter { !$0.isEmpty }
-        var combinedText = combinedParts.joined(separator: "\n")
+        let settings = AppGroupStore.shared.loadSettings()
 
-        if combinedText.isEmpty, let url = input.sourceURL, !url.isEmpty {
+        // 四通道深度提取：口令短链解包 / 截屏二维码 URL / B站字幕章节 / 公众号小红书全文原图 / 探店与商品卡
+        let enriched = await DeepContentExtractor.shared.enrichCaptureInput(
+            input,
+            ocrText: ocrResult.fullText,
+            settings: settings
+        )
+
+        var combinedText = enriched.enrichedText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if combinedText.isEmpty, let url = enriched.resolvedURL ?? input.sourceURL, !url.isEmpty {
             combinedText = url
         }
 
-        guard !combinedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        guard !combinedText.isEmpty else {
             throw AIEngineError.emptyInput
         }
 
         let lower = combinedText.lowercased()
         let redaction = PrivacyRedactor.redact(combinedText)
+        let effectiveURL = enriched.resolvedURL ?? input.sourceURL
+        let downloadedImages = enriched.downloadedImages
+        let sourceMeta = enriched.sourceMeta
+        let stitchSuffix = input.allImages.count >= 2 ? "（已自动拼接 \(input.allImages.count) 张截图）" : ""
+        let deepNote = sourceMeta?.isFullContentFetched == true ? " · \(sourceMeta!.fetchMethodDescription)" : ""
 
         // 1. 取餐码 / 取件码检测
         if let pickup = detectPickupCode(in: combinedText, hint: input.hintCategory) {
@@ -120,15 +135,47 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: matched?.name,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧 Vision OCR + 取码规则秒级解析（0 网络请求）",
-                pickup: pickup
+                pipelineNote: "纯端侧 Vision OCR + 取码规则秒级解析（0 AI 云端调用）\(stitchSuffix)",
+                resolvedSourceURL: effectiveURL,
+                pickup: pickup,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
             )
         }
 
-        // 2. 长视频章节摘要检测
-        if input.hintCategory == .video || isVideoContent(text: lower, url: input.sourceURL) {
-            let video = detectVideoSummary(in: combinedText, url: input.sourceURL)
-            let title = generateTitle(from: combinedText, prominent: ocrResult.prominentLine, fallback: "视频要点摘要")
+        // 2. 长短视频与网课（优先使用 DeepContentExtractor 拉取的 B站/YouTube 官方章节与字幕）
+        if let preVideo = enriched.prebuiltVideo {
+            let title = enriched.titleHint ?? generateTitle(from: combinedText, prominent: ocrResult.prominentLine, fallback: "视频要点摘要")
+            let hasSub = preVideo.fullTranscript != nil
+            let summary = hasSub
+                ? "已通过「\(preVideo.platform)」公开接口抓取完整简介与 CC 字幕稿，生成 \(preVideo.chapters.count) 个章节时间轴。"
+                : "已提取「\(preVideo.platform)」视频的 \(preVideo.chapters.count) 个核心章节要点，点击时间轴可回跳续播。"
+            let points = preVideo.chapters.prefix(5).map { "[\($0.timestamp)] \($0.heading)" }
+            let tags = uniqueTags(["视频摘要", preVideo.platform] + ShareTextUnwrapper.extractHashtags(from: combinedText).prefix(2) + extractKeywords(from: combinedText, limit: 2))
+            let matched = matchCollection(for: .video, text: combinedText, collections: collections)
+
+            return MemoryAnalysisOutput(
+                title: title,
+                summary: summary,
+                rawContent: combinedText,
+                markdownPoints: points,
+                category: .video,
+                tags: tags,
+                suggestedCollectionID: matched?.id,
+                suggestedCollectionName: matched?.name,
+                engineUsed: .onDeviceOnly,
+                wasPrivacyRedacted: redaction.wasRedacted,
+                pipelineNote: "端侧结构化解析\(deepNote)",
+                resolvedSourceURL: effectiveURL,
+                video: preVideo,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
+            )
+        }
+
+        if input.hintCategory == .video || isVideoContent(text: lower, url: effectiveURL) {
+            let video = detectVideoSummary(in: combinedText, url: effectiveURL)
+            let title = enriched.titleHint ?? generateTitle(from: combinedText, prominent: ocrResult.prominentLine, fallback: "视频要点摘要")
             let summary = "已提取「\(video.platform)」视频的 \(video.chapters.count) 个核心章节要点，无需拖动进度条即可速览重点。"
             let points = video.chapters.prefix(4).map { "[\($0.timestamp)] \($0.heading)：\($0.summary)" }
             let tags = uniqueTags(["视频摘要", video.platform] + extractKeywords(from: combinedText, limit: 2))
@@ -145,12 +192,81 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: matched?.name,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧时间戳解析与关键句提炼（0 网络请求）",
-                video: video
+                pipelineNote: "纯端侧时间戳解析与关键句提炼\(stitchSuffix)",
+                resolvedSourceURL: effectiveURL,
+                video: video,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
             )
         }
 
-        // 3. 账单消费 / 小票检测
+        // 3. 本地生活：美团 / 大众点评 / 高德地图探店团购
+        if let place = enriched.prebuiltPlace {
+            let title = enriched.titleHint ?? "\(place.shopName)（\(place.platformName)）"
+            let ratingPart = place.rating.map { String(format: "评分 %.1f，", $0) } ?? ""
+            let pricePart = place.priceText.map { "\($0)。" } ?? ""
+            let addrPart = place.address.map { "地址：\($0)。" } ?? ""
+            let summary = "\(ratingPart)\(pricePart)\(addrPart)支持一键唤起 Apple 地图导航。"
+            var points: [String] = []
+            if let r = place.rating { points.append(String(format: "评分：%.1f / 5.0", r)) }
+            if let p = place.priceText { points.append("价格：\(p)") }
+            if let a = place.address { points.append("地址：\(a)") }
+            if !place.highlights.isEmpty { points.append("推荐菜：\(place.highlights.joined(separator: "、"))") }
+            let tags = uniqueTags(["探店", place.platformName] + place.highlights.prefix(2))
+            let matched = matchCollection(for: .place, text: combinedText, collections: collections)
+                ?? matchCollection(for: .article, text: combinedText, collections: collections)
+
+            return MemoryAnalysisOutput(
+                title: title,
+                summary: summary.trimmingCharacters(in: .whitespaces),
+                rawContent: combinedText,
+                markdownPoints: points,
+                category: .place,
+                tags: tags,
+                suggestedCollectionID: matched?.id,
+                suggestedCollectionName: matched?.name,
+                engineUsed: .onDeviceOnly,
+                wasPrivacyRedacted: redaction.wasRedacted,
+                pipelineNote: "端侧结构化解析\(deepNote)",
+                resolvedSourceURL: effectiveURL,
+                place: place,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
+            )
+        }
+
+        // 4. 电商好物：淘宝 / 京东 / 拼多多 / 闲鱼
+        if let product = enriched.prebuiltProduct {
+            let title = enriched.titleHint ?? product.productName
+            let pricePart = product.priceText.map { "参考价 \($0)" } ?? "已收藏商品信息"
+            let promoPart = product.specsOrPromo.map { " · \($0)" } ?? ""
+            let summary = "来自「\(product.platformName)」：\(pricePart)\(promoPart)，可随时回跳原 App 比价查看。"
+            var points: [String] = ["平台：\(product.platformName)"]
+            if let p = product.priceText { points.append("价格：\(p)") }
+            if let sp = product.specsOrPromo { points.append("优惠/规格：\(sp)") }
+            let tags = uniqueTags(["好物", product.platformName] + extractKeywords(from: combinedText, limit: 2))
+            let matched = matchCollection(for: .product, text: combinedText, collections: collections)
+
+            return MemoryAnalysisOutput(
+                title: title,
+                summary: summary,
+                rawContent: combinedText,
+                markdownPoints: points,
+                category: .product,
+                tags: tags,
+                suggestedCollectionID: matched?.id,
+                suggestedCollectionName: matched?.name,
+                engineUsed: .onDeviceOnly,
+                wasPrivacyRedacted: redaction.wasRedacted,
+                pipelineNote: "端侧商品口令解析\(deepNote)",
+                resolvedSourceURL: effectiveURL,
+                product: product,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
+            )
+        }
+
+        // 5. 账单消费 / 小票 / 聊天转账红包检测（11 类精细分类）
         if let bill = detectBill(in: combinedText, hint: input.hintCategory) {
             let title = "\(bill.merchant) · \(bill.formattedAmount)"
             let summary = "已记录一笔「\(bill.expenseCategory)」支出 \(bill.formattedAmount)，已自动汇总至专属账单合集。"
@@ -173,12 +289,15 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: matched?.name,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧金额正则 + 类目词典解析（0 网络请求）",
-                bill: bill
+                pipelineNote: "纯端侧金额正则 + 11 类精细分类\(stitchSuffix)",
+                resolvedSourceURL: effectiveURL,
+                bill: bill,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
             )
         }
 
-        // 4. 日程待办检测
+        // 6. 日程待办检测
         if let schedule = detectSchedule(in: combinedText, hint: input.hintCategory) {
             let df = DateFormatter()
             df.locale = Locale(identifier: "zh_CN")
@@ -206,13 +325,16 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: matched?.name,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧 NSDataDetector 日期提取（0 网络请求）",
+                pipelineNote: "纯端侧 NSDataDetector 日期提取\(stitchSuffix)",
+                resolvedSourceURL: effectiveURL,
                 schedule: schedule,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages,
                 todos: todos
             )
         }
 
-        // 5. 联系人名片检测
+        // 7. 联系人名片检测
         if let contact = detectContact(in: combinedText, hint: input.hintCategory) {
             let title = "联系人 · \(contact.name)"
             let summary = "识别到名片联系信息\([contact.organization, contact.phone, contact.email].compactMap { $0 }.joined(separator: " / "))，可一键存入通讯录。"
@@ -233,12 +355,15 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: nil,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧 NSDataDetector 联系信息识别（0 网络请求）",
-                contact: contact
+                pipelineNote: "纯端侧 NSDataDetector 联系信息识别\(stitchSuffix)",
+                resolvedSourceURL: effectiveURL,
+                contact: contact,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages
             )
         }
 
-        // 6. 随口记语音灵感
+        // 8. 随口记语音灵感
         if input.hintCategory == .voice || input.sourceApp.contains("语音") || input.sourceApp.contains("随口") {
             let todos = extractTodos(from: combinedText)
             let title = "随口记：" + generateTitle(from: combinedText, prominent: nil, fallback: "灵感记录")
@@ -260,17 +385,21 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
                 suggestedCollectionName: matched?.name,
                 engineUsed: .onDeviceOnly,
                 wasPrivacyRedacted: redaction.wasRedacted,
-                pipelineNote: "纯端侧离线语音转结构化笔记（0 网络请求）",
+                pipelineNote: "纯端侧离线语音转结构化笔记（0 AI 云端调用）",
+                resolvedSourceURL: effectiveURL,
+                sourceMeta: sourceMeta,
+                downloadedImages: downloadedImages,
                 todos: todos
             )
         }
 
-        // 7. 默认：图文攻略与通用文章
-        let title = generateTitle(from: combinedText, prominent: ocrResult.prominentLine, fallback: "屏幕闪记")
+        // 9. 默认：图文攻略与长文章（含小红书多图、公众号、知乎、微博等全文）
+        let title = enriched.titleHint ?? generateTitle(from: combinedText, prominent: ocrResult.prominentLine, fallback: "屏幕闪记")
         let summary = generateSummary(from: combinedText)
         let points = splitKeyPoints(from: combinedText)
+        let hashtags = ShareTextUnwrapper.extractHashtags(from: combinedText)
         let keywords = extractKeywords(from: combinedText, limit: 4)
-        let tags = uniqueTags(keywords.isEmpty ? ["闪记", "笔记"] : keywords)
+        let tags = uniqueTags(hashtags + (keywords.isEmpty ? ["闪记", "笔记"] : keywords))
         let matched = matchCollection(for: .article, text: combinedText, collections: collections)
 
         return MemoryAnalysisOutput(
@@ -284,7 +413,10 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
             suggestedCollectionName: matched?.name,
             engineUsed: .onDeviceOnly,
             wasPrivacyRedacted: redaction.wasRedacted,
-            pipelineNote: "纯端侧 Vision + NaturalLanguage 离线提取（0 网络请求）"
+            pipelineNote: "端侧 Vision + NaturalLanguage\(stitchSuffix)\(deepNote)",
+            resolvedSourceURL: effectiveURL,
+            sourceMeta: sourceMeta,
+            downloadedImages: downloadedImages
         )
     }
 
@@ -635,22 +767,7 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
     }
 
     private func classifyExpenseCategory(in text: String) -> String {
-        if text.contains("茶") || text.contains("咖啡") || text.contains("星巴克") || text.contains("瑞幸") || text.contains("奶茶") {
-            return "饮品咖啡"
-        }
-        if text.contains("盒马") || text.contains("超市") || text.contains("生鲜") || text.contains("菜") {
-            return "餐饮食材"
-        }
-        if text.contains("餐厅") || text.contains("外卖") || text.contains("麦当劳") || text.contains("肯德基") || text.contains("面") || text.contains("饭") {
-            return "餐饮美食"
-        }
-        if text.contains("滴滴") || text.contains("地铁") || text.contains("打车") || text.contains("高铁") || text.contains("机票") {
-            return "交通出行"
-        }
-        if text.contains("淘宝") || text.contains("京东") || text.contains("拼多多") || text.contains("购物") {
-            return "日常购物"
-        }
-        return "其他支出"
+        BillStatementImporter.classifyFineCategory(in: text)
     }
 
     private func extractTodos(from text: String) -> [TodoCheckItem] {

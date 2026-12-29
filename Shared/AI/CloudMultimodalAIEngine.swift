@@ -25,22 +25,33 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
         let settings = settingsProvider()
         let apiKey = try requireAPIKey(for: settings.cloudPreset)
 
+        // 先通过四通道提取原帖全文、原图与结构化平台元数据（如 B站字幕、公众号全文）
+        let enriched = await DeepContentExtractor.shared.enrichCaptureInput(
+            input,
+            ocrText: "",
+            settings: settings
+        )
+        let mergedText = enriched.enrichedText.isEmpty ? input.text : enriched.enrichedText
+        let mergedImages = input.allImages + enriched.downloadedImages
+
         let collectionListText = collections.map { "- \($0.name) (\($0.description))" }.joined(separator: "\n")
         let systemPrompt = """
-        你是 iOS 版「小布记忆」AI 解析助手。请分析用户传入的屏幕截图、文字或链接，提取结构化 JSON。
+        你是 iOS 版「小布记忆」AI 解析助手。请分析用户传入的屏幕截图、原帖全文或链接，提取结构化 JSON。
         仅返回合法 JSON 对象，不要包含额外解释文字。字段如下：
         {
-          "title": "不超过20字的精炼标题",
-          "summary": "40-90字中文摘要",
+          "title": "不超过22字的精炼标题",
+          "summary": "40-100字中文摘要",
           "markdownPoints": ["要点1", "要点2", "要点3"],
-          "category": "article | pickup | bill | schedule | video | voice | contact",
+          "category": "article | pickup | bill | schedule | video | voice | contact | place | product",
           "tags": ["标签1", "标签2", "标签3"],
           "suggestedCollectionName": "最匹配的合集名称或null",
           "pickup": { "code": "取餐/取件码", "kind": "meal | parcel", "merchantOrStation": "门店或驿站", "addressOrLocker": "货架或预计时间" } | null,
-          "bill": { "amount": 28.5, "currency": "CNY", "merchant": "商户名", "expenseCategory": "饮品咖啡|餐饮食材|餐饮美食|交通出行|日常购物|其他支出" } | null,
+          "bill": { "amount": 28.5, "currency": "CNY", "merchant": "商户名", "expenseCategory": "饮品咖啡|餐饮食材|餐饮美食|数码电器|美妆护肤|美容护理|二手交易|红包转账|交通出行|日常购物|其他支出" } | null,
           "schedule": { "eventTitle": "日程标题", "isoStartDate": "ISO8601时间字符串", "location": "地点或null", "notes": "备注或null" } | null,
           "video": { "platform": "平台", "durationText": "时长", "chapters": [{ "timestamp": "00:00", "heading": "章节标题", "summary": "概要" }] } | null,
           "contact": { "name": "姓名", "phone": "电话", "email": "邮箱", "organization": "单位" } | null,
+          "place": { "shopName": "店名", "platformName": "美团/大众点评", "rating": 4.7, "priceText": "人均或团购价", "address": "地址", "businessHours": "营业时间", "highlights": ["推荐菜1"] } | null,
+          "product": { "productName": "商品名", "priceText": "价格", "shopName": "店铺", "platformName": "淘宝/京东", "specsOrPromo": "规格或优惠" } | null,
           "todos": ["可执行待办1", "可执行待办2"]
         }
         可用合集列表：
@@ -50,15 +61,15 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
 
         var userContent: [[String: Any]] = []
         let textDesc = """
-        来源应用：\(input.sourceApp)
-        来源链接：\(input.sourceURL ?? "无")
+        来源应用：\(enriched.platform?.displayName ?? input.sourceApp)
+        来源链接：\(enriched.resolvedURL ?? input.sourceURL ?? "无")
         文本内容：
-        \(input.text.isEmpty ? "（无额外文本，请直接识别附件图片）" : input.text)
+        \(mergedText.isEmpty ? "（无额外文本，请直接识别附件图片）" : String(mergedText.prefix(10000)))
         """
         userContent.append(["type": "text", "text": textDesc])
 
         if settings.cloudPreset.supportsVisionImages {
-            for data in input.allImages.prefix(4) {
+            for data in mergedImages.prefix(4) {
                 let b64 = data.base64EncodedString()
                 userContent.append([
                     "type": "image_url",
@@ -118,26 +129,53 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
             )
         }
 
-        let videoPayload = parsed.video.map { v in
+        var videoPayload = parsed.video.map { v in
             VideoSummaryPayload(
                 platform: v.platform ?? "视频",
                 durationText: v.durationText,
+                author: enriched.prebuiltVideo?.author,
+                fullTranscript: enriched.prebuiltVideo?.fullTranscript,
+                bvid: enriched.prebuiltVideo?.bvid,
                 chapters: (v.chapters ?? []).map {
                     VideoChapter(timestamp: $0.timestamp, heading: $0.heading, summary: $0.summary)
                 }
             )
         }
+        if videoPayload == nil { videoPayload = enriched.prebuiltVideo }
 
         let contactPayload = parsed.contact.map {
             ContactPayload(name: $0.name, phone: $0.phone, email: $0.email, organization: $0.organization)
         }
 
+        let placePayload = parsed.place.map {
+            PlaceOrDealPayload(
+                shopName: $0.shopName,
+                platformName: $0.platformName ?? (enriched.platform?.displayName ?? "大众点评"),
+                rating: $0.rating,
+                priceText: $0.priceText,
+                address: $0.address,
+                businessHours: $0.businessHours,
+                highlights: $0.highlights ?? []
+            )
+        } ?? enriched.prebuiltPlace
+
+        let productPayload = parsed.product.map {
+            ProductPayload(
+                productName: $0.productName,
+                priceText: $0.priceText,
+                shopName: $0.shopName,
+                platformName: $0.platformName ?? (enriched.platform?.displayName ?? "商城"),
+                specsOrPromo: $0.specsOrPromo
+            )
+        } ?? enriched.prebuiltProduct
+
         let todoItems = (parsed.todos ?? []).map { TodoCheckItem(text: $0, isDone: false) }
+        let fetchNote = enriched.sourceMeta?.isFullContentFetched == true ? " + \(enriched.sourceMeta!.fetchMethodDescription)" : ""
 
         return MemoryAnalysisOutput(
             title: parsed.title,
             summary: parsed.summary,
-            rawContent: input.text.isEmpty ? parsed.summary : input.text,
+            rawContent: mergedText.isEmpty ? parsed.summary : mergedText,
             markdownPoints: parsed.markdownPoints ?? [],
             category: category,
             tags: parsed.tags ?? [],
@@ -145,12 +183,17 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
             suggestedCollectionName: matchedCol?.name ?? parsed.suggestedCollectionName,
             engineUsed: .cloudMultimodal,
             wasPrivacyRedacted: false,
-            pipelineNote: "纯云端多模态直析（\(settings.cloudPreset.displayName) · \(settings.modelName)）",
+            pipelineNote: "纯云端多模态直析（\(settings.cloudPreset.displayName) · \(settings.modelName)）\(fetchNote)",
+            resolvedSourceURL: enriched.resolvedURL ?? input.sourceURL,
             pickup: pickupPayload,
             bill: billPayload,
             schedule: schedulePayload,
             video: videoPayload,
             contact: contactPayload,
+            place: placePayload,
+            product: productPayload,
+            sourceMeta: enriched.sourceMeta,
+            downloadedImages: enriched.downloadedImages,
             todos: todoItems
         )
     }
@@ -384,6 +427,22 @@ private struct CloudAnalysisJSON: Decodable {
         let email: String?
         let organization: String?
     }
+    struct PlaceDTO: Decodable {
+        let shopName: String
+        let platformName: String?
+        let rating: Double?
+        let priceText: String?
+        let address: String?
+        let businessHours: String?
+        let highlights: [String]?
+    }
+    struct ProductDTO: Decodable {
+        let productName: String
+        let priceText: String?
+        let shopName: String?
+        let platformName: String?
+        let specsOrPromo: String?
+    }
 
     let title: String
     let summary: String
@@ -396,5 +455,7 @@ private struct CloudAnalysisJSON: Decodable {
     let schedule: ScheduleDTO?
     let video: VideoDTO?
     let contact: ContactDTO?
+    let place: PlaceDTO?
+    let product: ProductDTO?
     let todos: [String]?
 }

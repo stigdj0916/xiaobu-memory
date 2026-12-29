@@ -155,14 +155,38 @@ struct SettingsAndEngineView: View {
                             viewModel.updateSettings(updated)
                         }
                     ))
+                    Toggle("允许从分享链接回源抓取原帖全文/字幕", isOn: Binding(
+                        get: { viewModel.settings.allowSourceLinkDeepFetch },
+                        set: { val in
+                            var updated = viewModel.settings
+                            updated.allowSourceLinkDeepFetch = val
+                            viewModel.updateSettings(updated)
+                        }
+                    ))
+                    TextField("可选：自定义开源媒体解析网关 URL（留空使用官方公开接口）", text: Binding(
+                        get: { viewModel.settings.customMediaParserEndpoint },
+                        set: { val in
+                            var updated = viewModel.settings
+                            updated.customMediaParserEndpoint = val
+                            viewModel.updateSettings(updated)
+                        }
+                    ))
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .font(.caption)
                 }
 
                 // 4. iPhone 动作按钮 & 轻点背面配置指南
                 Section("一键闪记系统触发入口") {
                     NavigationLink {
+                        SupportedAppsMatrixView()
+                    } label: {
+                        Label("支持应用全矩阵（25 款应用与演示）", systemImage: "square.grid.3x3.fill")
+                    }
+                    NavigationLink {
                         ShortcutSetupGuideView()
                     } label: {
-                        Label("配置动作按钮 / 轻点背面截屏闪记", systemImage: "iphone.radiowaves.left.and.right")
+                        Label("配置动作按钮 / 轻点背面 / 全能口令闪记", systemImage: "iphone.radiowaves.left.and.right")
                     }
                     NavigationLink {
                         PersonaProfileView()

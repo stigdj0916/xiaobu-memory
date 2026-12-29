@@ -18,8 +18,17 @@ struct MemoryDetailView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         headerSection(item)
 
+                        if let meta = item.sourceMeta {
+                            sourceMetaBanner(item, meta: meta)
+                        }
                         if let pickup = item.pickup {
                             pickupCard(item, pickup: pickup)
+                        }
+                        if let place = item.place {
+                            placeCard(item, place: place)
+                        }
+                        if let product = item.product {
+                            productCard(item, product: product)
                         }
                         if let bill = item.bill {
                             billCard(bill)
@@ -28,7 +37,7 @@ struct MemoryDetailView: View {
                             scheduleCard(item, schedule: schedule)
                         }
                         if let video = item.video {
-                            videoChaptersCard(video)
+                            videoChaptersCard(item, video: video)
                         }
                         if let contact = item.contact {
                             contactCard(item, contact: contact)
@@ -94,6 +103,9 @@ struct MemoryDetailView: View {
             HStack {
                 MemoryBadgeView(text: item.category.title, icon: item.category.systemImage, color: item.category.accentColor)
                 MemoryBadgeView(text: item.engineUsed.badgeTitle, icon: item.engineUsed.systemImage, color: item.engineUsed.accentColor)
+                if item.sourceMeta?.isFullContentFetched == true {
+                    MemoryBadgeView(text: "已抓全文", icon: "checkmark.seal.fill", color: Color(hex: "#10B981"))
+                }
                 if item.wasPrivacyRedacted {
                     MemoryBadgeView(text: "端侧脱敏", icon: "checkmark.shield.fill", color: .green)
                 }
@@ -104,6 +116,146 @@ struct MemoryDetailView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func sourceMetaBanner(_ item: MemoryItem, meta: SourceFetchMetadata) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: meta.isFullContentFetched ? "checkmark.circle.fill" : "info.circle.fill")
+                .foregroundStyle(meta.isFullContentFetched ? Color(hex: "#10B981") : Color(hex: "#F59E0B"))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(meta.authorName.map { "作者：\($0) · \(meta.fetchMethodDescription)" } ?? meta.fetchMethodDescription)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.primary)
+                if meta.fetchedImageCount > 0 {
+                    Text("已关联 \(meta.fetchedImageCount) 张原图 / 配图")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            if let deep = meta.deepLinkURL ?? item.sourceURL, let url = URL(string: deep) {
+                Link(destination: url) {
+                    Text("原帖")
+                        .font(.caption.weight(.bold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color(hex: "#6366F1").opacity(0.14), in: Capsule())
+                }
+            }
+        }
+        .padding(12)
+        .fluidCard(cornerRadius: 14)
+    }
+
+    private func placeCard(_ item: MemoryItem, place: PlaceOrDealPayload) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(place.shopName)
+                        .font(.headline)
+                    Text(place.platformName)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if let rating = place.rating {
+                    HStack(spacing: 3) {
+                        Image(systemName: "star.fill")
+                            .font(.caption)
+                        Text(String(format: "%.1f", rating))
+                            .font(.subheadline.weight(.bold).monospacedDigit())
+                    }
+                    .foregroundStyle(Color(hex: "#F97316"))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Color(hex: "#F97316").opacity(0.14), in: Capsule())
+                }
+            }
+            if let price = place.priceText {
+                Label(price, systemImage: "yensign.circle.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(hex: "#10B981"))
+            }
+            if let addr = place.address {
+                Label(addr, systemImage: "mappin.and.ellipse")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            if let hours = place.businessHours {
+                Label("营业时间：\(hours)", systemImage: "clock")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if !place.highlights.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(place.highlights, id: \.self) { dish in
+                            Text("推荐：\(dish)")
+                                .font(.caption2.weight(.semibold))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Color(hex: "#F97316").opacity(0.12), in: Capsule())
+                                .foregroundStyle(Color(hex: "#F97316"))
+                        }
+                    }
+                }
+            }
+            HStack(spacing: 10) {
+                if let query = (place.address ?? place.shopName).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+                   let mapURL = URL(string: "http://maps.apple.com/?q=\(query)") {
+                    Link(destination: mapURL) {
+                        Label("Apple 地图导航", systemImage: "map.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color(hex: "#F97316"))
+                }
+                if let src = item.sourceURL, let url = URL(string: src) {
+                    Link(destination: url) {
+                        Label("打开原页面", systemImage: "arrow.up.right.square")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+        }
+        .padding(16)
+        .fluidCard()
+    }
+
+    private func productCard(_ item: MemoryItem, product: ProductPayload) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(product.productName)
+                        .font(.headline)
+                    Text(product.platformName)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if let price = product.priceText {
+                    Text(price)
+                        .font(.title3.weight(.heavy).monospacedDigit())
+                        .foregroundStyle(Color(hex: "#E11D48"))
+                }
+            }
+            if let promo = product.specsOrPromo {
+                Label(promo, systemImage: "tag.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color(hex: "#E11D48"))
+            }
+            if let src = item.sourceURL, let url = URL(string: src) {
+                Link(destination: url) {
+                    Label("回到 \(product.platformName) 比价查看", systemImage: "arrow.up.right.square")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color(hex: "#E11D48"))
+            }
+        }
+        .padding(16)
+        .fluidCard()
     }
 
     private func pickupCard(_ item: MemoryItem, pickup: PickupCodePayload) -> some View {
@@ -208,8 +360,9 @@ struct MemoryDetailView: View {
         .fluidCard()
     }
 
-    private func videoChaptersCard(_ video: VideoSummaryPayload) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+    private func videoChaptersCard(_ item: MemoryItem, video: VideoSummaryPayload) -> some View {
+        let detectedPlatform = item.sourceMeta?.platformRaw.flatMap(SupportedAppPlatform.init(rawValue:))
+        return VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Label("\(video.platform) · 视频章节摘要", systemImage: "play.rectangle.fill")
                     .font(.headline)
@@ -220,14 +373,30 @@ struct MemoryDetailView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            if let author = video.author {
+                Text("作者 / UP主：\(author)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             ForEach(video.chapters) { ch in
                 HStack(alignment: .top, spacing: 10) {
-                    Text(ch.timestamp)
-                        .font(.caption.weight(.bold).monospacedDigit())
-                        .foregroundStyle(Color(hex: "#EF4444"))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 3)
-                        .background(Color(hex: "#EF4444").opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                    if let jumpURL = detectedPlatform?.buildDeepLinkURL(sourceURL: item.sourceURL, bvid: video.bvid, videoSeconds: ch.seconds) {
+                        Link(destination: jumpURL) {
+                            Text(ch.timestamp)
+                                .font(.caption.weight(.bold).monospacedDigit())
+                                .foregroundStyle(Color(hex: "#EF4444"))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 3)
+                                .background(Color(hex: "#EF4444").opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                        }
+                    } else {
+                        Text(ch.timestamp)
+                            .font(.caption.weight(.bold).monospacedDigit())
+                            .foregroundStyle(Color(hex: "#EF4444"))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background(Color(hex: "#EF4444").opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                    }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(ch.heading)
                             .font(.subheadline.weight(.semibold))
@@ -236,6 +405,18 @@ struct MemoryDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+            }
+            if let transcript = video.fullTranscript, !transcript.isEmpty {
+                DisclosureGroup("查看完整 CC 字幕逐字稿") {
+                    Text(transcript)
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 6)
+                        .textSelection(.enabled)
+                }
+                .font(.caption.weight(.semibold))
+                .padding(.top, 4)
             }
         }
         .padding(16)
@@ -345,7 +526,8 @@ struct MemoryDetailView: View {
     }
 
     private func rawContentCard(_ item: MemoryItem) -> some View {
-        DisclosureGroup("查看 OCR / 原文内容") {
+        let label = item.sourceMeta?.isFullContentFetched == true ? "查看原帖全文 / OCR 内容" : "查看 OCR / 原文内容"
+        return DisclosureGroup(label) {
             Text(item.rawContent)
                 .font(.footnote.monospaced())
                 .foregroundStyle(.secondary)

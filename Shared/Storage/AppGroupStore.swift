@@ -404,8 +404,8 @@ public enum SampleDataSeeder {
             ),
             MemoryItem(
                 title: "杭州西湖 & 灵隐寺 2 日不踩雷攻略",
-                summary: "小红书高赞避坑贴：建议早 7:30 从断桥入园，避开周末下午高峰；法喜寺素面和龙井村九溪徒步体验最佳。",
-                rawContent: "小红书笔记：杭州2天1夜懒人攻略！Day1 断桥残雪 -> 孤山 -> 苏堤 -> 三潭印月 -> 湖滨银泰喷泉。Day2 灵隐飞来峰提前预约 -> 法喜寺拍照吃素面 -> 龙井村喝茶走九溪十八涧。住宿选地铁1号线龙翔桥附近最方便。",
+                summary: "小红书高赞避坑贴：已抓取完整图文笔记与全部路线要点。建议早 7:30 从断桥入园，法喜寺素面和九溪十八涧徒步体验最佳。",
+                rawContent: "小红书笔记全文（作者：@江南漫步日记）：\n\n杭州 2 天 1 夜懒人完全攻略！收藏这一篇就够了。\n\n【Day 1 西湖经典环线】\n07:30 断桥残雪入园（避开周末下午人流，早晨湖面雾气超美）→ 孤山公园看西泠印社 → 步行苏堤，花港观鱼乘手摇船（约 150 元/船）→ 三潭印月打卡 1 元纸币取景位 → 傍晚湖滨银泰 in77 看 19:30 音乐喷泉。\n\n【Day 2 禅意茶山线】\n08:00 灵隐飞来峰（务必提前在公众号预约门票，香火含三支清香）→ 法喜寺拍网红黄色红墙机位，中午吃 5 元素面 → 打车至龙井村，沿九溪十八涧徒步下山喝明前龙井。\n\n【住宿与交通贴士】\n首选地铁 1 号线龙翔桥 / 凤起路站沿线；西湖景区周末实行单双号限行，地铁 + 共享单车最省心。\n\n#杭州旅行 #西湖攻略 #灵隐寺 #小红书",
                 markdownPoints: [
                     "Day 1：断桥残雪 → 孤山 → 苏堤摇橹船 → 湖滨喷泉",
                     "Day 2：灵隐寺预约 → 法喜寺素面 → 九溪十八涧徒步",
@@ -415,34 +415,60 @@ public enum SampleDataSeeder {
                 tags: ["杭州", "西湖", "旅行攻略", "小红书"],
                 collectionID: travelCollectionID,
                 sourceApp: "小红书",
-                sourceURL: "https://www.xiaohongshu.com",
+                sourceURL: "https://www.xiaohongshu.com/explore/sample-hangzhou",
                 createdAt: now.addingTimeInterval(-3600 * 10),
                 engineUsed: .cloudMultimodal,
                 wasPrivacyRedacted: false,
-                processingPipelineNote: "纯云端多模态图文直析 · 自动归入旅行攻略合集"
+                processingPipelineNote: "分享链接回源抓取全文 + 多图原图元数据 · 自动归入旅行合集",
+                sourceMeta: SourceFetchMetadata(
+                    platformRaw: SupportedAppPlatform.xiaohongshu.rawValue,
+                    authorName: "@江南漫步日记",
+                    isFullContentFetched: true,
+                    fetchedImageCount: 9,
+                    fetchMethodDescription: "小红书原帖 OpenGraph 全文解析（模拟演示：含9张高清配图信息）",
+                    deepLinkURL: "https://www.xiaohongshu.com"
+                )
             ),
             MemoryItem(
-                title: "杭州必吃榜：新周记 & 福缘居",
-                summary: "杭州本地人推荐清单：东坡肉、片儿川、脆皮大肠和油爆虾性价比高，建议工作日 17:00 前取号。",
-                rawContent: "收藏一下去杭州吃：新周记（东坡肉、豉油鸡、桂花莲藕）；福缘居（脆皮大肠、油爆虾）；菊英面馆（片儿川加猪肝）。避雷西湖景区门口高价杭帮菜！",
+                title: "新周记 · 杭帮菜探店团购（大众点评）",
+                summary: "4.7 分杭州本地高口碑餐厅，人均 ¥78。推荐东坡肉、豉油鸡与桂花糯米藕，工作日 17:00 前取号免排队。",
+                rawContent: "【大众点评/美团探店】新周记（湖滨银泰店）\n评分：4.7/5.0  人均：¥78\n地址：杭州市上城区延安路258号湖滨银泰in77 C区3楼\n营业时间：10:30 - 21:00\n团购套餐：双人招牌杭帮菜套餐 ¥138（原价 ¥196）\n推荐菜：东坡肉、鼓油鸡、桂花糯米藕、西湖醋鱼（建议选宋嫂鱼羹更稳）\n避坑提示：周末晚高峰排队 60 分钟以上，可提前在线上取号。",
                 markdownPoints: [
-                    "新周记：东坡肉、豉油鸡、桂花糯米藕",
-                    "福缘居：脆皮大肠、油爆虾（老字号排队长）",
-                    "菊英面馆：经典片儿川建议加猪肝"
+                    "评分 4.7 · 人均 ¥78 · 双人团购套餐 ¥138",
+                    "推荐菜：东坡肉、豉油鸡、桂花糯米藕",
+                    "地址：湖滨银泰 in77 C区 3 楼"
                 ],
-                category: .article,
-                tags: ["杭州", "美食", "探店"],
+                category: .place,
+                tags: ["杭州", "美食", "探店", "团购"],
                 collectionID: travelCollectionID,
                 sourceApp: "大众点评",
+                sourceURL: "https://www.dianping.com",
                 createdAt: now.addingTimeInterval(-3600 * 28),
                 engineUsed: .hybrid,
                 wasPrivacyRedacted: false,
-                processingPipelineNote: "端云协同摘要 · 已关联「杭州周末旅行攻略」合集"
+                processingPipelineNote: "端云协同提取店铺评分、人均、团购与地址 · 已关联旅行合集",
+                place: PlaceOrDealPayload(
+                    shopName: "新周记（湖滨银泰店）",
+                    platformName: "大众点评 · 美团",
+                    rating: 4.7,
+                    priceText: "人均 ¥78 / 双人团购 ¥138",
+                    address: "杭州市上城区延安路258号湖滨银泰in77 C区3楼",
+                    businessHours: "10:30 - 21:00",
+                    highlights: ["东坡肉", "豉油鸡", "桂花糯米藕", "宋嫂鱼羹"]
+                ),
+                sourceMeta: SourceFetchMetadata(
+                    platformRaw: SupportedAppPlatform.dianping.rawValue,
+                    authorName: "大众点评商户详情",
+                    isFullContentFetched: true,
+                    fetchedImageCount: 3,
+                    fetchMethodDescription: "本地生活结构化探店卡片提取（支持一键唤起 Apple 地图）",
+                    deepLinkURL: "https://www.dianping.com"
+                )
             ),
             MemoryItem(
                 title: "【深度解析】为什么端侧 Memory 是 AIOS 的灵魂",
                 summary: "拆解个人记忆系统的三层架构：感知抓屏、长期记忆索引与 Persona X 用户画像，结合端云协同平衡隐私与算力。",
-                rawContent: "B站长视频：AI 手机进入记忆时代（24:18）\n00:00 为什么大模型会有顺行性失忆\n06:15 端侧记忆与云端 RAG 的成本对比\n14:40 Persona X 如何从碎片收藏提炼画像\n20:10 iOS 生态下 AppIntents 与灵动岛的替代路径",
+                rawContent: "B站长视频：AI 手机进入记忆时代（24:18）\nUP主：极客观察站\n00:00 为什么大模型会有顺行性失忆\n06:15 端侧记忆与云端 RAG 的成本对比\n14:40 Persona X 如何从碎片收藏提炼画像\n20:10 iOS 生态下 AppIntents 与灵动岛的替代路径",
                 markdownPoints: [
                     "核心痛点：无长期记忆的对话无法成为真正个人助理",
                     "架构共识：敏感数据端侧脱敏 + 复杂推理交由云端",
@@ -452,20 +478,31 @@ public enum SampleDataSeeder {
                 tags: ["AI", "Memory", "视频摘要", "B站"],
                 collectionID: learningCollectionID,
                 sourceApp: "哔哩哔哩",
-                sourceURL: "https://www.bilibili.com",
+                sourceURL: "https://www.bilibili.com/video/BV1demoMemory",
                 createdAt: now.addingTimeInterval(-3600 * 36),
                 engineUsed: .cloudMultimodal,
                 wasPrivacyRedacted: false,
-                processingPipelineNote: "云端多模态长视频章节结构化提炼",
+                processingPipelineNote: "B站公开 API 提取视频简介 + CC 字幕逐字稿 + 章节时间轴",
                 video: VideoSummaryPayload(
                     platform: "哔哩哔哩",
                     durationText: "24:18",
+                    author: "极客观察站",
+                    fullTranscript: "[00:00] 大家好，今天我们来聊聊为什么端侧 Memory 会成为下一代手机 AIOS 的核心灵魂。传统对话模型最大的问题是顺行性失忆，每次打开新窗口都要重新解释你的偏好和上下文。\n[06:15] 如果所有记忆都只放在本地端侧，算力功耗受限；如果全传云端，隐私与成本又很难平衡。所以最佳工程实践一定是端侧脱敏加云端推理的协同架构。\n[14:40] 真正好用的记忆系统不是简单的收藏夹，而是像 Persona X 一样从你的碎片攻略、取餐码、账单和视频笔记里持续提炼画像，在恰当的时机给出主动卡片建议。\n[20:10] 那 iPhone 用户怎么复刻？我们可以通过动作按钮绑定 AppIntents、System Share Extension 分享扩展，再结合 ActivityKit 灵动岛实现近乎同等流畅的跨应用闪记体验。",
+                    bvid: "BV1demoMemory",
                     chapters: [
-                        VideoChapter(timestamp: "00:00", heading: "AI 的顺行性失忆症", summary: "解释为何传统对话模型缺少跨会话长期记忆与个人语境。"),
-                        VideoChapter(timestamp: "06:15", heading: "端侧 vs 云端记忆架构", summary: "对比算力、功耗与隐私保护的三角形权衡，推荐端云协同。"),
-                        VideoChapter(timestamp: "14:40", heading: "Persona X 画像演进", summary: "从零散收藏与账单数据提炼动态偏好，驱动主动卡片建议。"),
-                        VideoChapter(timestamp: "20:10", heading: "iOS 原生复刻路径", summary: "通过动作按钮、AppIntents、分享扩展和灵动岛实现近乎同等体验。")
+                        VideoChapter(timestamp: "00:00", seconds: 0, heading: "AI 的顺行性失忆症", summary: "解释为何传统对话模型缺少跨会话长期记忆与个人语境。"),
+                        VideoChapter(timestamp: "06:15", seconds: 375, heading: "端侧 vs 云端记忆架构", summary: "对比算力、功耗与隐私保护的三角形权衡，推荐端云协同。"),
+                        VideoChapter(timestamp: "14:40", seconds: 880, heading: "Persona X 画像演进", summary: "从零散收藏与账单数据提炼动态偏好，驱动主动卡片建议。"),
+                        VideoChapter(timestamp: "20:10", seconds: 1210, heading: "iOS 原生复刻路径", summary: "通过动作按钮、AppIntents、分享扩展和灵动岛实现近乎同等体验。")
                     ]
+                ),
+                sourceMeta: SourceFetchMetadata(
+                    platformRaw: SupportedAppPlatform.bilibili.rawValue,
+                    authorName: "极客观察站",
+                    isFullContentFetched: true,
+                    fetchedImageCount: 1,
+                    fetchMethodDescription: "B站公开视图接口 + CC 字幕逐字稿 + 官方章节时间轴",
+                    deepLinkURL: "https://www.bilibili.com/video/BV1demoMemory"
                 )
             ),
             MemoryItem(

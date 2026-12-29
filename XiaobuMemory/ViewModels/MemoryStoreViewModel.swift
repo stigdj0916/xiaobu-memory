@@ -203,11 +203,14 @@ final class MemoryStoreViewModel: ObservableObject {
             )
 
             var filenames: [String] = []
-            for img in images.prefix(6) {
+            for img in (images + output.downloadedImages).prefix(9) {
                 if let saved = store.saveImageData(img, prefix: "flash") {
                     filenames.append(saved)
                 }
             }
+
+            let resolvedSourceApp = output.sourceMeta?.platformRaw
+                .flatMap(SupportedAppPlatform.init(rawValue:))?.displayName ?? sourceApp
 
             let newItem = MemoryItem(
                 title: output.title,
@@ -217,8 +220,8 @@ final class MemoryStoreViewModel: ObservableObject {
                 category: output.category,
                 tags: output.tags,
                 collectionID: output.suggestedCollectionID,
-                sourceApp: sourceApp,
-                sourceURL: sourceURL,
+                sourceApp: resolvedSourceApp,
+                sourceURL: output.resolvedSourceURL ?? sourceURL,
                 imageFilenames: filenames,
                 createdAt: .now,
                 engineUsed: output.engineUsed,
@@ -229,6 +232,9 @@ final class MemoryStoreViewModel: ObservableObject {
                 schedule: output.schedule,
                 video: output.video,
                 contact: output.contact,
+                place: output.place,
+                product: output.product,
+                sourceMeta: output.sourceMeta,
                 todos: output.todos
             )
 
@@ -241,12 +247,33 @@ final class MemoryStoreViewModel: ObservableObject {
                 LiveActivityManager.shared.startOrUpdate(for: newItem)
             }
 
-            showToast("闪记成功 · \(newItem.engineUsed.badgeTitle)")
+            let badge = newItem.sourceMeta?.isFullContentFetched == true ? "已抓全文" : newItem.engineUsed.badgeTitle
+            showToast("闪记成功 · \(badge)")
             return newItem
         } catch {
             lastErrorMessage = error.localizedDescription
             return nil
         }
+    }
+
+    func importBillCSV(_ csvText: String) {
+        let billColID = collections.first { $0.linkedCategories.contains(.bill) }?.id
+        let imported = BillStatementImporter.importCSV(csvText, billCollectionID: billColID)
+        guard !imported.items.isEmpty else {
+            lastErrorMessage = "未识别到有效的微信/支付宝账单 CSV 行，请确认包含「交易时间、交易对方、金额」表头。"
+            return
+        }
+        var current = store.loadMemories()
+        current.insert(contentsOf: imported.items, at: 0)
+        store.saveMemories(current)
+        memories = store.loadMemories()
+        persona = PersonaEngine.rebuildPersona(from: memories, current: persona)
+        store.savePersona(persona)
+        showToast("已导入 \(imported.items.count) 笔「\(imported.detectedPlatform)」账单")
+    }
+
+    func importSampleBillCSV() {
+        importBillCSV(BillStatementImporter.sampleWeChatAlipayCSV)
     }
 
     // MARK: - 记忆编辑与联动

@@ -45,6 +45,10 @@ private struct ShareExtensionSheet: View {
     @State private var statusMessage: String? = nil
     @State private var selectedMode: AIEngineMode = AppGroupStore.shared.loadSettings().mode
 
+    private var detectedPlatform: SupportedAppPlatform? {
+        PlatformDetector.detect(url: extractedURL, text: extractedText)
+    }
+
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 14) {
@@ -57,6 +61,25 @@ private struct ShareExtensionSheet: View {
                     }
                     Spacer()
                 } else {
+                    if let platform = detectedPlatform {
+                        HStack(spacing: 8) {
+                            Image(systemName: platform.systemImage)
+                                .foregroundStyle(.white)
+                                .frame(width: 26, height: 26)
+                                .background(Color(hex: platform.accentHex), in: RoundedRectangle(cornerRadius: 7))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("已识别来源：\(platform.displayName)")
+                                    .font(.caption.weight(.bold))
+                                Text(platform.isFullLinkFetchSupported ? "保存时将自动回源抓取全文、原图或视频字幕章节" : "将执行端侧 OCR 与结构化要点提炼")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .padding(10)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+                    }
+
                     // 三模式实时切换
                     HStack(spacing: 8) {
                         ForEach(AIEngineMode.allCases) { mode in
@@ -118,7 +141,7 @@ private struct ShareExtensionSheet: View {
                                 ProgressView().tint(.white)
                             } else {
                                 Image(systemName: "sparkles")
-                                Text("一键闪记至小布记忆")
+                                Text("抓取全文并闪记")
                                     .fontWeight(.bold)
                             }
                         }
@@ -175,8 +198,8 @@ private struct ShareExtensionSheet: View {
         }
 
         extractedText = texts.joined(separator: "\n")
-        extractedURL = foundURL
-        extractedImages = Array(images.prefix(6))
+        extractedURL = foundURL ?? ShareTextUnwrapper.extractURL(from: extractedText)
+        extractedImages = Array(images.prefix(9))
     }
 
     private func loadImageData(from provider: NSItemProvider) async -> Data? {
@@ -202,13 +225,14 @@ private struct ShareExtensionSheet: View {
 
         let store = AppGroupStore.shared
         let collections = store.loadCollections()
+        let sourceLabel = detectedPlatform?.displayName ?? "分享扩展"
 
         do {
             let input = MemoryCaptureInput(
                 text: extractedText,
                 primaryImageData: extractedImages.first,
                 additionalImages: extractedImages.count > 1 ? Array(extractedImages.dropFirst()) : [],
-                sourceApp: "分享扩展",
+                sourceApp: sourceLabel,
                 sourceURL: extractedURL
             )
             let output = try await AIEngineRouter.shared.analyzeCapture(
@@ -218,7 +242,7 @@ private struct ShareExtensionSheet: View {
             )
 
             var filenames: [String] = []
-            for img in extractedImages {
+            for img in (extractedImages + output.downloadedImages).prefix(9) {
                 if let saved = store.saveImageData(img, prefix: "share") {
                     filenames.append(saved)
                 }
@@ -232,8 +256,8 @@ private struct ShareExtensionSheet: View {
                 category: output.category,
                 tags: output.tags,
                 collectionID: output.suggestedCollectionID,
-                sourceApp: "分享扩展",
-                sourceURL: extractedURL,
+                sourceApp: sourceLabel,
+                sourceURL: output.resolvedSourceURL ?? extractedURL,
                 imageFilenames: filenames,
                 engineUsed: output.engineUsed,
                 wasPrivacyRedacted: output.wasPrivacyRedacted,
@@ -243,6 +267,9 @@ private struct ShareExtensionSheet: View {
                 schedule: output.schedule,
                 video: output.video,
                 contact: output.contact,
+                place: output.place,
+                product: output.product,
+                sourceMeta: output.sourceMeta,
                 todos: output.todos
             )
             store.appendMemory(newItem)

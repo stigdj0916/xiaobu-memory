@@ -35,27 +35,41 @@
 
 ---
 
-## 三、工程结构（3 个 Target）
+## 三、四通道「原帖全文 / 多图 / 视频字幕」深度抓取与 25 款支持应用
+
+iOS 沙盒不允许后台读取第三方 App 的内存 View 树，因此本项目通过以下四通道实现与小布记忆同等的全文级抓取：
+
+1. **系统分享扩展 (`XiaobuShareExtension`)**：小红书、抖音、B站、美团、大众点评、公众号、知乎、微博、淘宝、京东、YouTube 等直接点「分享 → 小布记忆闪记」。
+2. **「复制口令 + 动作按钮」全能快捷指令 (`SmartUniversalFlashIntent`)**：同时接收剪贴板分享口令与截屏，自动 302 解包短链并拉取完整正文/原图。
+3. **截屏二维码自动回源 (`VNDetectBarcodesRequest`)**：海报/小程序分享码截屏自动解码 URL 并回源抓取。
+4. **多图长截图去重拼接 + 微信/支付宝 CSV 账单导入**：支持 2~9 张连续滚动截图重叠行去重拼接，以及按 **11 类精细消费分类**导入微信/支付宝导出的 CSV 账单表格。
+
+> **合规与隐私说明**：仅访问公开网页元数据（OpenGraph / JSON-LD / `#js_content`）及官方公开接口（如 B站 `view` / `player/v2` CC 字幕、YouTube `oEmbed`），不绕过任何登录鉴权或验证码拦截。在设置页可通过 `allowSourceLinkDeepFetch` 控制是否允许回源抓取，也支持选填自建开源媒体解析网关 URL。
+
+---
+
+## 四、工程结构（3 个 Target）
 
 ```text
 xiaobu-memory/
 ├── Shared/                        # 三端共享核心模块（严禁调用 UIApplication.shared）
 │   ├── AI/                        # AIEngineProtocol / OnDevice / CloudMultimodal / Hybrid / Router
 │   ├── LiveActivity/              # MemoryLiveActivityAttributes (ActivityKit)
-│   ├── Models/                    # MemoryItem / Collection / Payload / Persona / Chat
+│   ├── Models/                    # MemoryItem / Place / Product / SourceFetchMetadata / Collection / Persona
+│   ├── Platforms/                 # SupportedPlatforms (25款应用) / DeepContentExtractor / BillStatementImporter
 │   ├── Security/                  # KeychainService / PrivacyRedactor
 │   ├── Storage/                   # AppGroupStore（含无签名模拟器回退 + 演示种子数据）
 │   └── Utils/                     # ColorHex
 ├── XiaobuMemory/                  # 主应用 Target（SwiftUI + AppIntents + EventKit）
-│   ├── Intents/                   # 动作按钮 / 轻点背面 / Siri AppIntents
+│   ├── Intents/                   # 动作按钮 / 轻点背面 / 全能口令+截屏 / Siri AppIntents
 │   ├── Services/                  # LiveActivityManager / VoiceRecorder / SystemIntegration / PersonaEngine
-│   ├── ViewModels/                # MemoryStoreViewModel + 6 个演示闪记场景
-│   └── Views/                     # 记忆首页 / 详情 / 闪记工作台 / 合集图表 / 问小布 / 引擎设置 / 配置指南
-├── XiaobuShareExtension/          # 系统分享扩展 Target（多图 / 链接 / 文本闪记）
+│   ├── ViewModels/                # MemoryStoreViewModel + CSV 导入 + 演示场景
+│   └── Views/                     # 记忆首页 / 详情(含探店地图·商品·字幕) / 闪记 / 支持应用矩阵 / 合集图表 / 问小布 / 引擎设置
+├── XiaobuShareExtension/          # 系统分享扩展 Target（平台识别 + 9图/全文/链接闪记）
 ├── XiaobuWidgetExtension/         # 灵动岛实时活动 + 桌面「小布建议」小组件 Target
-├── XiaobuMemory.xcodeproj/        # Xcode 15/16+ 可直接打开的工程文件
+├── XiaobuMemory.xcodeproj/        # Xcode 15/16+ 可直接打开（已显式链接 AppIntents.framework）
 ├── project.yml                    # XcodeGen 工程描述文件
-├── ShortcutsGuide.md              # 动作按钮 / 轻点背面配置图文教程
+├── ShortcutsGuide.md              # 动作按钮 / 轻点背面 / 全能口令配置教程
 └── .github/workflows/ios-build.yml
 ```
 
