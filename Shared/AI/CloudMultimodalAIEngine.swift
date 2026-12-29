@@ -50,7 +50,7 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
           "schedule": { "eventTitle": "日程标题", "isoStartDate": "ISO8601时间字符串", "location": "地点或null", "notes": "备注或null" } | null,
           "video": { "platform": "平台", "durationText": "时长", "chapters": [{ "timestamp": "00:00", "heading": "章节标题", "summary": "概要" }] } | null,
           "contact": { "name": "姓名", "phone": "电话", "email": "邮箱", "organization": "单位" } | null,
-          "place": { "shopName": "店名", "platformName": "美团/大众点评", "rating": 4.7, "priceText": "人均或团购价", "address": "地址", "businessHours": "营业时间", "highlights": ["推荐菜1"] } | null,
+          "place": { "shopName": "店名", "platformName": "美团/大众点评", "rating": 4.7, "priceText": "人均或团购价", "address": "地址", "businessHours": "营业时间", "phoneNumber": "联系电话或null", "categoryOrCuisine": "菜系或品类或null", "highlights": ["推荐菜1"] } | null,
           "product": { "productName": "商品名", "priceText": "价格", "shopName": "店铺", "platformName": "淘宝/京东", "specsOrPromo": "规格或优惠" } | null,
           "todos": ["可执行待办1", "可执行待办2"]
         }
@@ -155,6 +155,8 @@ public final class CloudMultimodalAIEngine: MemoryAIEngine, @unchecked Sendable 
                 priceText: $0.priceText,
                 address: $0.address,
                 businessHours: $0.businessHours,
+                phoneNumber: $0.phoneNumber ?? enriched.prebuiltPlace?.phoneNumber,
+                categoryOrCuisine: $0.categoryOrCuisine ?? enriched.prebuiltPlace?.categoryOrCuisine,
                 highlights: $0.highlights ?? []
             )
         } ?? enriched.prebuiltPlace
@@ -434,6 +436,8 @@ private struct CloudAnalysisJSON: Decodable {
         let priceText: String?
         let address: String?
         let businessHours: String?
+        let phoneNumber: String?
+        let categoryOrCuisine: String?
         let highlights: [String]?
     }
     struct ProductDTO: Decodable {

@@ -349,6 +349,8 @@ public struct PlaceOrDealPayload: Codable, Hashable, Sendable {
     public var priceText: String?
     public var address: String?
     public var businessHours: String?
+    public var phoneNumber: String?
+    public var categoryOrCuisine: String?
     public var highlights: [String]
 
     public init(
@@ -358,6 +360,8 @@ public struct PlaceOrDealPayload: Codable, Hashable, Sendable {
         priceText: String? = nil,
         address: String? = nil,
         businessHours: String? = nil,
+        phoneNumber: String? = nil,
+        categoryOrCuisine: String? = nil,
         highlights: [String] = []
     ) {
         self.shopName = shopName
@@ -366,6 +370,8 @@ public struct PlaceOrDealPayload: Codable, Hashable, Sendable {
         self.priceText = priceText
         self.address = address
         self.businessHours = businessHours
+        self.phoneNumber = phoneNumber
+        self.categoryOrCuisine = categoryOrCuisine
         self.highlights = highlights
     }
 }

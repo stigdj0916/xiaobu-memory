@@ -1,5 +1,22 @@
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
+
+private struct PickedVideoFile: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(contentType: .movie) { movie in
+            SentTransferredFile(movie.url)
+        } importing: { received in
+            let ext = received.file.pathExtension.isEmpty ? "mp4" : received.file.pathExtension
+            let copy = FileManager.default.temporaryDirectory
+                .appendingPathComponent("xiaobu-picked-\(UUID().uuidString).\(ext)")
+            try FileManager.default.copyItem(at: received.file, to: copy)
+            return Self(url: copy)
+        }
+    }
+}
 
 struct CaptureSheetView: View {
     @EnvironmentObject private var viewModel: MemoryStoreViewModel
@@ -13,6 +30,9 @@ struct CaptureSheetView: View {
     @State private var inputText: String = ""
     @State private var videoURL: String = ""
     @State private var videoNotes: String = ""
+    @State private var videoPickerItem: PhotosPickerItem? = nil
+    @State private var pickedVideoURL: URL? = nil
+    @State private var isLoadingVideo = false
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var pickedImagesData: [Data] = []
     @State private var isLoadingPhotos = false
@@ -179,10 +199,10 @@ struct CaptureSheetView: View {
                         Image(systemName: "square.grid.3x3.fill")
                             .foregroundStyle(Color(hex: "#6366F1"))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("查看 25 款支持应用与原帖全文抓取演示")
+                            Text("查看 \(SupportedAppPlatform.allCases.count) 款支持应用与原帖全文抓取演示")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.primary)
-                            Text("小红书 · 抖音 · B站 · 微信公众号 · 美团 · 大众点评 · 淘宝 · 12306")
+                            Text("小红书 · 抖音 · B站 · 公众号 · 小宇宙 · 美团 · 大众点评 · 淘宝 · 错题本")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
@@ -333,17 +353,50 @@ struct CaptureSheetView: View {
 
     private var videoSummarySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("视频链接（B站 / YouTube / 小红书视频）")
+            Text("视频 / 播客链接（B站 / 抖音 / 小红书 / 小宇宙 / YouTube）")
                 .font(.subheadline.weight(.semibold))
-            TextField("https://www.bilibili.com/video/...", text: $videoURL)
+            TextField("https://www.bilibili.com/video/... 或 b23.tv/...", text: $videoURL)
                 .textFieldStyle(.roundedBorder)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.URL)
 
+            PhotosPicker(selection: $videoPickerItem, matching: .videos) {
+                HStack(spacing: 10) {
+                    Image(systemName: pickedVideoURL == nil ? "film.stack.fill" : "checkmark.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(pickedVideoURL == nil ? Color(hex: "#6366F1") : .green)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(pickedVideoURL == nil ? "或从相册选择视频 / 屏幕录制" : "已选择视频：\(pickedVideoURL?.lastPathComponent ?? "")")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text("自动提取原声语音口播逐字稿 + 画面关键帧字幕 OCR")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if isLoadingVideo {
+                        ProgressView()
+                    }
+                }
+                .padding(12)
+                .fluidCard(cornerRadius: 14)
+            }
+            .buttonStyle(.plain)
+            .onChange(of: videoPickerItem) { _, newItem in
+                guard let newItem else { return }
+                Task {
+                    isLoadingVideo = true
+                    if let old = pickedVideoURL { try? FileManager.default.removeItem(at: old) }
+                    pickedVideoURL = (try? await newItem.loadTransferable(type: PickedVideoFile.self))?.url
+                    isLoadingVideo = false
+                }
+            }
+
             Text("粘贴字幕 / 简介 / 时间戳要点（可选）")
                 .font(.subheadline.weight(.semibold))
             TextEditor(text: $videoNotes)
-                .frame(minHeight: 120)
+                .frame(minHeight: 110)
                 .padding(8)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
@@ -358,7 +411,9 @@ struct CaptureSheetView: View {
         case .voice:
             return !voiceRecorder.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .video:
-            return !videoURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !videoNotes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            return pickedVideoURL != nil
+                || !videoURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || !videoNotes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
     }
 
@@ -387,13 +442,19 @@ struct CaptureSheetView: View {
                 overrideMode: selectedEngineMode
             )
         case .video:
+            let tempVideo = pickedVideoURL
             result = await viewModel.captureMemory(
                 text: videoNotes,
-                sourceApp: "视频分享",
+                mediaFileURL: tempVideo,
+                sourceApp: tempVideo != nil ? "相册视频 / 录屏" : "视频分享",
                 sourceURL: videoURL.isEmpty ? nil : videoURL,
                 hintCategory: .video,
                 overrideMode: selectedEngineMode
             )
+            if let tempVideo {
+                try? FileManager.default.removeItem(at: tempVideo)
+                pickedVideoURL = nil
+            }
         }
         if let result {
             dismiss()

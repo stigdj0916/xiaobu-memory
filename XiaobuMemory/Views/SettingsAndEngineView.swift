@@ -181,7 +181,7 @@ struct SettingsAndEngineView: View {
                     NavigationLink {
                         SupportedAppsMatrixView()
                     } label: {
-                        Label("支持应用全矩阵（25 款应用与演示）", systemImage: "square.grid.3x3.fill")
+                        Label("支持应用全矩阵（\(SupportedAppPlatform.allCases.count) 款应用与演示）", systemImage: "square.grid.3x3.fill")
                     }
                     NavigationLink {
                         ShortcutSetupGuideView()

@@ -59,10 +59,18 @@ struct SupportedAppsMatrixView: View {
         DeepDemoScenario(
             platform: .dianping,
             title: "大众点评高分餐厅",
-            subtitle: "提取必吃榜推荐菜与人均消费",
+            subtitle: "精确提取电话、菜系、推荐菜与人均",
             sourceURL: "https://www.dianping.com/shop/demo",
             hintCategory: .place,
-            sampleContent: "【大众点评】福缘居酒楼（河坊街店）\n评分：4.8分 人均：¥92\n地址：杭州市上城区河坊街35号\n营业时间：11:00 - 21:00\n推荐菜：脆皮大肠、油爆虾、酒酿圆子、西湖牛肉羹"
+            sampleContent: "【大众点评】福缘居酒楼（河坊街店）\n菜系：杭帮菜\n评分：4.8分 人均：¥92\n电话：0571-87028866\n地址：杭州市上城区河坊街35号\n营业时间：11:00 - 21:00\n推荐菜：脆皮大肠、油爆虾、酒酿圆子、西湖牛肉羹"
+        ),
+        DeepDemoScenario(
+            platform: .xiaoyuzhouPodcast,
+            title: "小宇宙播客 + 逐字稿",
+            subtitle: "提取 Shownotes 全文与音频直链转写",
+            sourceURL: "https://www.xiaoyuzhoufm.com/episode/demo-memory",
+            hintCategory: .video,
+            sampleContent: "【小宇宙播客】AI 浪潮观察 · 个人记忆系统为什么是下一代 OS？\n00:00 端侧记忆与云端推理的协同\n12:30 为什么用户需要一键闪记与 Persona 画像\n28:40 隐私脱敏与本地离线架构实践\nShownotes：本期深度拆解个人 AI 记忆产品的核心架构与多应用信息捕获方案。"
         ),
         DeepDemoScenario(
             platform: .taobao,
@@ -79,6 +87,14 @@ struct SupportedAppsMatrixView: View {
             sourceURL: nil,
             hintCategory: .schedule,
             sampleContent: "【铁路12306】您已购买明天 08:30 上海虹桥站 → 杭州东站 G7505次列车，检票口 12A，05车厢06F座。"
+        ),
+        DeepDemoScenario(
+            platform: .studyQuiz,
+            title: "驾校 / 医学错题本",
+            subtitle: "结构化整理题干、答案与解析要点",
+            sourceURL: nil,
+            hintCategory: .article,
+            sampleContent: "【驾校宝典错题】夜间在没有照明或照明不良的道路上行驶，车速低于 30 公里/小时应使用什么灯光？\n正确答案：近光灯\n试题解析：车速低于 30km/h 且无对向来车时使用近光灯；会车距对向来车 150 米以外应改用近光灯。"
         )
     ]
 
@@ -90,10 +106,10 @@ struct SupportedAppsMatrixView: View {
                     Label("如何突破 iOS 沙盒读取原帖全部内容？", systemImage: "arrow.triangle.branch")
                         .font(.headline)
                         .foregroundStyle(Color(hex: "#6366F1"))
-                    Text("通过**「分享扩展直传 + 口令短链回源 + 截屏二维码识别 + 多张连续长截图去重拼接」**四通道融合架构，即使不在原 App 内存读取权限内，也能拿回完整正文、多张配图、B站字幕章节与探店团购卡片。")
+                    Text("通过**「分享扩展直传（含视频/9图）+ GET短链解包 + SSR/JSON-LD全文解析 + 截屏二维码识别 + 原生音视频口播转写/关键帧OCR」**五通道融合架构，完整获取帖子全文、原图、B站/小宇宙字幕与视频逐字稿、探店电话与团购卡片。")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("提示：对于需要登录态的私密页面，受平台安全策略限制，不会绕过鉴权，而是自动回退为口令文案 + 多图长截屏 OCR 拼接。")
+                    Text("提示：对于需要登录态的私密页面，受平台安全策略限制，不会绕过鉴权，而是自动回退为口令文案 + 多图长截屏 OCR 拼接 / 相册录屏转写。")
                         .font(.caption)
                         .foregroundStyle(.tertiary)
                 }
@@ -102,7 +118,7 @@ struct SupportedAppsMatrixView: View {
 
                 // 一键深度抓取演示
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("一键体验 8 大主流应用深度抓取")
+                    Text("一键体验 \(deepDemos.count) 大主流应用深度抓取")
                         .font(.headline)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ForEach(deepDemos) { demo in
@@ -202,7 +218,7 @@ struct SupportedAppsMatrixView: View {
             .padding(16)
         }
         .background(Color(.systemGroupedBackground))
-        .navigationTitle("支持应用矩阵 (25)")
+        .navigationTitle("支持应用矩阵 (\(SupportedAppPlatform.allCases.count))")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

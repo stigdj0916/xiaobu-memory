@@ -177,6 +177,7 @@ final class MemoryStoreViewModel: ObservableObject {
     func captureMemory(
         text: String,
         images: [Data] = [],
+        mediaFileURL: URL? = nil,
         sourceApp: String = "一键闪记",
         sourceURL: String? = nil,
         hintCategory: MemoryCategory? = nil,
@@ -190,6 +191,7 @@ final class MemoryStoreViewModel: ObservableObject {
             text: text,
             primaryImageData: images.first,
             additionalImages: images.count > 1 ? Array(images.dropFirst()) : [],
+            mediaFileURL: mediaFileURL,
             sourceApp: sourceApp,
             sourceURL: sourceURL,
             hintCategory: hintCategory

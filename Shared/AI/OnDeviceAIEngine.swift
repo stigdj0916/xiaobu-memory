@@ -204,13 +204,17 @@ public final class OnDeviceAIEngine: MemoryAIEngine, @unchecked Sendable {
         if let place = enriched.prebuiltPlace {
             let title = enriched.titleHint ?? "\(place.shopName)（\(place.platformName)）"
             let ratingPart = place.rating.map { String(format: "评分 %.1f，", $0) } ?? ""
+            let cuisinePart = place.categoryOrCuisine.map { "\($0) · " } ?? ""
             let pricePart = place.priceText.map { "\($0)。" } ?? ""
             let addrPart = place.address.map { "地址：\($0)。" } ?? ""
-            let summary = "\(ratingPart)\(pricePart)\(addrPart)支持一键唤起 Apple 地图导航。"
+            let phonePart = place.phoneNumber.map { "电话：\($0)。" } ?? ""
+            let summary = "\(cuisinePart)\(ratingPart)\(pricePart)\(addrPart)\(phonePart)支持一键拨打与 Apple 地图导航。"
             var points: [String] = []
+            if let c = place.categoryOrCuisine { points.append("菜系/品类：\(c)") }
             if let r = place.rating { points.append(String(format: "评分：%.1f / 5.0", r)) }
             if let p = place.priceText { points.append("价格：\(p)") }
             if let a = place.address { points.append("地址：\(a)") }
+            if let tel = place.phoneNumber { points.append("电话：\(tel)") }
             if !place.highlights.isEmpty { points.append("推荐菜：\(place.highlights.joined(separator: "、"))") }
             let tags = uniqueTags(["探店", place.platformName] + place.highlights.prefix(2))
             let matched = matchCollection(for: .place, text: combinedText, collections: collections)

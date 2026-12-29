@@ -89,7 +89,7 @@ struct MemoriesHomeView: View {
                 NavigationLink {
                     SupportedAppsMatrixView()
                 } label: {
-                    Label("25款支持应用", systemImage: "square.grid.3x3.fill")
+                    Label("\(SupportedAppPlatform.allCases.count)款支持应用", systemImage: "square.grid.3x3.fill")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Color(hex: "#6366F1"))
                 }

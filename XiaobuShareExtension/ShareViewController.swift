@@ -40,13 +40,17 @@ private struct ShareExtensionSheet: View {
     @State private var extractedText: String = ""
     @State private var extractedURL: String? = nil
     @State private var extractedImages: [Data] = []
+    @State private var extractedMediaURL: URL? = nil
     @State private var isLoading = true
     @State private var isSaving = false
     @State private var statusMessage: String? = nil
     @State private var selectedMode: AIEngineMode = AppGroupStore.shared.loadSettings().mode
 
     private var detectedPlatform: SupportedAppPlatform? {
-        PlatformDetector.detect(url: extractedURL, text: extractedText)
+        if extractedMediaURL != nil && extractedURL == nil && extractedText.isEmpty {
+            return .localVideoRecording
+        }
+        return PlatformDetector.detect(url: extractedURL, text: extractedText)
     }
 
     var body: some View {
@@ -113,6 +117,16 @@ private struct ShareExtensionSheet: View {
                         }
                     }
 
+                    if let mediaURL = extractedMediaURL {
+                        Label("已附带音视频：\(mediaURL.lastPathComponent)（将提取口播逐字稿与关键帧字幕）", systemImage: "film.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color(hex: "#6366F1"))
+                            .lineLimit(2)
+                            .padding(10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color(hex: "#6366F1").opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                    }
+
                     if let url = extractedURL {
                         Label(url, systemImage: "link")
                             .font(.caption)
@@ -175,13 +189,25 @@ private struct ShareExtensionSheet: View {
         var texts: [String] = []
         var images: [Data] = []
         var foundURL: String? = nil
+        var foundMediaURL: URL? = nil
 
         for item in items {
             if let content = item.attributedContentText?.string, !content.isEmpty {
                 texts.append(content)
             }
             for provider in item.attachments ?? [] {
-                if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
+                if foundMediaURL == nil && (
+                    provider.hasItemConformingToTypeIdentifier(UTType.movie.identifier) ||
+                    provider.hasItemConformingToTypeIdentifier(UTType.audiovisualContent.identifier) ||
+                    provider.hasItemConformingToTypeIdentifier(UTType.audio.identifier)
+                ) {
+                    let targetType: UTType = provider.hasItemConformingToTypeIdentifier(UTType.movie.identifier)
+                        ? .movie
+                        : (provider.hasItemConformingToTypeIdentifier(UTType.audio.identifier) ? .audio : .audiovisualContent)
+                    if let tempMedia = await loadMediaFileURL(from: provider, type: targetType) {
+                        foundMediaURL = tempMedia
+                    }
+                } else if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
                     if let loaded = await loadImageData(from: provider) {
                         images.append(loaded)
                     }
@@ -200,6 +226,27 @@ private struct ShareExtensionSheet: View {
         extractedText = texts.joined(separator: "\n")
         extractedURL = foundURL ?? ShareTextUnwrapper.extractURL(from: extractedText)
         extractedImages = Array(images.prefix(9))
+        extractedMediaURL = foundMediaURL
+    }
+
+    private func loadMediaFileURL(from provider: NSItemProvider, type: UTType) async -> URL? {
+        await withCheckedContinuation { continuation in
+            provider.loadFileRepresentation(forTypeIdentifier: type.identifier) { url, _ in
+                guard let url else {
+                    continuation.resume(returning: nil)
+                    return
+                }
+                let ext = url.pathExtension.isEmpty ? "mp4" : url.pathExtension
+                let dest = FileManager.default.temporaryDirectory
+                    .appendingPathComponent("share-media-\(UUID().uuidString).\(ext)")
+                do {
+                    try FileManager.default.copyItem(at: url, to: dest)
+                    continuation.resume(returning: dest)
+                } catch {
+                    continuation.resume(returning: nil)
+                }
+            }
+        }
     }
 
     private func loadImageData(from provider: NSItemProvider) async -> Data? {
@@ -221,7 +268,12 @@ private struct ShareExtensionSheet: View {
     private func performSave() async {
         isSaving = true
         statusMessage = nil
-        defer { isSaving = false }
+        defer {
+            if let mediaURL = extractedMediaURL {
+                try? FileManager.default.removeItem(at: mediaURL)
+            }
+            isSaving = false
+        }
 
         let store = AppGroupStore.shared
         let collections = store.loadCollections()
@@ -232,6 +284,7 @@ private struct ShareExtensionSheet: View {
                 text: extractedText,
                 primaryImageData: extractedImages.first,
                 additionalImages: extractedImages.count > 1 ? Array(extractedImages.dropFirst()) : [],
+                mediaFileURL: extractedMediaURL,
                 sourceApp: sourceLabel,
                 sourceURL: extractedURL
             )

@@ -153,9 +153,19 @@ struct MemoryDetailView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(place.shopName)
                         .font(.headline)
-                    Text(place.platformName)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Text(place.platformName)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        if let cuisine = place.categoryOrCuisine, !cuisine.isEmpty {
+                            Text(cuisine)
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(Color(hex: "#F97316"))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color(hex: "#F97316").opacity(0.12), in: Capsule())
+                        }
+                    }
                 }
                 Spacer()
                 if let rating = place.rating {
@@ -180,6 +190,11 @@ struct MemoryDetailView: View {
                 Label(addr, systemImage: "mappin.and.ellipse")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+            }
+            if let phone = place.phoneNumber {
+                Label("电话：\(phone)", systemImage: "phone.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.primary)
             }
             if let hours = place.businessHours {
                 Label("营业时间：\(hours)", systemImage: "clock")
@@ -210,7 +225,15 @@ struct MemoryDetailView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(Color(hex: "#F97316"))
                 }
-                if let src = item.sourceURL, let url = URL(string: src) {
+                if let phone = place.phoneNumber,
+                   let telURL = URL(string: "tel://\(phone.filter { $0.isNumber || $0 == "+" || $0 == "-" })") {
+                    Link(destination: telURL) {
+                        Label("拨打商家电话", systemImage: "phone.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(Color(hex: "#10B981"))
+                } else if let src = item.sourceURL, let url = URL(string: src) {
                     Link(destination: url) {
                         Label("打开原页面", systemImage: "arrow.up.right.square")
                             .frame(maxWidth: .infinity)

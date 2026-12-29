@@ -59,6 +59,7 @@ public struct MemoryCaptureInput: Sendable {
     public var text: String
     public var primaryImageData: Data?
     public var additionalImages: [Data]
+    public var mediaFileURL: URL?
     public var sourceApp: String
     public var sourceURL: String?
     public var hintCategory: MemoryCategory?
@@ -67,6 +68,7 @@ public struct MemoryCaptureInput: Sendable {
         text: String = "",
         primaryImageData: Data? = nil,
         additionalImages: [Data] = [],
+        mediaFileURL: URL? = nil,
         sourceApp: String = "一键闪记",
         sourceURL: String? = nil,
         hintCategory: MemoryCategory? = nil
@@ -74,6 +76,7 @@ public struct MemoryCaptureInput: Sendable {
         self.text = text
         self.primaryImageData = primaryImageData
         self.additionalImages = additionalImages
+        self.mediaFileURL = mediaFileURL
         self.sourceApp = sourceApp
         self.sourceURL = sourceURL
         self.hintCategory = hintCategory
