@@ -1,0 +1,773 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B4D6522850367BB705165D81 /* XiaobuAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9064C0781F02C9FF6151511 /* XiaobuAppIntents.swift */; };
+		98CD9CE2FA443877E64B3780 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF9E3D6F7EFFC402CCC2924 /* LiveActivityManager.swift */; };
+		001334FD8879480BCA919795 /* PersonaEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C5EA636F1DBD5AADB5CA31 /* PersonaEngine.swift */; };
+		2B99C298694DB7F73C5BF213 /* SystemIntegrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D35C9F7A8DC3C1B5274209 /* SystemIntegrationService.swift */; };
+		E8709072AB3A4D92E77CB0B8 /* VoiceRecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A869EC7FB0EBF3DB55C2F1B /* VoiceRecorderService.swift */; };
+		397235D4865FA4D930A673F6 /* MemoryStoreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280A9E3AE1992AE672A5D71F /* MemoryStoreViewModel.swift */; };
+		4D22C533FAF2BB122FE956D0 /* AskMemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCC019F63AB57B458F8E85C /* AskMemoryView.swift */; };
+		1166B8C6F06D35E999D9B5B1 /* CaptureSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E421F29BF745C557438C7E1 /* CaptureSheetView.swift */; };
+		27CC5DF6E1AB2CB808C20A87 /* CollectionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CEEF09BA8CA04A984CE8235 /* CollectionDetailView.swift */; };
+		C4EAD12BE890FEC914939180 /* CollectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BFF2936D1FC0DEAB079E60 /* CollectionsView.swift */; };
+		D1C02CF1E002D1E49DD1132D /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4F4AB2FA1B6568C35D5C30 /* Components.swift */; };
+		448F23ACB805F802293DD067 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB146FEC8DC4A4D56CF8FF0 /* MainTabView.swift */; };
+		FED68473654C72FAD2B3ADBA /* MemoriesHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91CFEE3A67BCAF8339E0B767 /* MemoriesHomeView.swift */; };
+		E95B9C943DB9ED5C286EC76F /* MemoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */; };
+		A78D7F1F02DC58B57BFF952D /* SettingsAndEngineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 732371297C127AECB04E58DF /* SettingsAndEngineView.swift */; };
+		877AE39C42A60D909A80D7F2 /* ShortcutSetupGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */; };
+		38182B18555851EB544F74CC /* XiaobuMemoryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC6DBE08F9DEC2EA8E12BA1 /* XiaobuMemoryApp.swift */; };
+		6F40F23F6A5183E121A1F4B1 /* AIEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */; };
+		B930968E4D0AB815BEF58833 /* AIEngineRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */; };
+		50BB1D5E4870A712A19A8BC1 /* CloudMultimodalAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3C7F642F011F979CD39134 /* CloudMultimodalAIEngine.swift */; };
+		2838660A65116127117F3752 /* HybridAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAAA24B81005951ED736DAD /* HybridAIEngine.swift */; };
+		C6F58C803CEF49691D86B87F /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
+		990A1A2A348B602EE3482265 /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
+		A5728C1D3E4B84F74CB15F8A /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		8BCD0974ED35ABA2F97D7CDE /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
+		40E819BDB21F63186786D58C /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
+		DEFC16B1EEE5A7C44A67C5DD /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
+		1767572DE98A37E63183EDF8 /* ColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6687A0D1AA8AA29052DF280A /* ColorHex.swift */; };
+		E8890386515C52D4DE8251DA /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910A0926A1B0D0EBC7F7065A /* ShareViewController.swift */; };
+		63A5AC79E40537D0EB5B0881 /* AIEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */; };
+		969AF7AAB64C1F3EF31AE931 /* AIEngineRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */; };
+		9528EDE0ABD917B371BCBCA5 /* CloudMultimodalAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3C7F642F011F979CD39134 /* CloudMultimodalAIEngine.swift */; };
+		252F3FD1879DB5B603248989 /* HybridAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAAA24B81005951ED736DAD /* HybridAIEngine.swift */; };
+		187375BB100476D9B57F5181 /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
+		EBAC643FC08389B7B70017C5 /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
+		2785382DBFC5C5D5674FA5BB /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		F0435DDBD1E3348460D628DF /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
+		16A66630C3BBD1957DDE906D /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
+		319A10108824854A1316330F /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
+		6CCF192E8273A039E123FB43 /* ColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6687A0D1AA8AA29052DF280A /* ColorHex.swift */; };
+		4195704CEEACB911BD69C12B /* PickupCodeLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBEF10E46BFB6790140F24A /* PickupCodeLiveActivity.swift */; };
+		8C94337D21548D142F5FC904 /* XiaobuSuggestionWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CD4B8A67829C87FD802494 /* XiaobuSuggestionWidget.swift */; };
+		B63E0B87BDA09EC34A3A4A69 /* XiaobuWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB1CCC2D81BCECAAAECBB26 /* XiaobuWidgetBundle.swift */; };
+		53BA74B655FBFF6597E22D1D /* AIEngineProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */; };
+		D15258E07016420D6FD33237 /* AIEngineRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */; };
+		122B2EBCDD3B3541FAB85021 /* CloudMultimodalAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3C7F642F011F979CD39134 /* CloudMultimodalAIEngine.swift */; };
+		CD1749DD1CBBC9F42396E18A /* HybridAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EAAA24B81005951ED736DAD /* HybridAIEngine.swift */; };
+		402D8140FD05AAE124741333 /* OnDeviceAIEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */; };
+		37F8E36A96DD0A46418C8EDF /* MemoryLiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */; };
+		6DE6729DBD072C9514F6EDA1 /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */; };
+		4BABB683786E588607449466 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51A57D366F27B0FC7B3F71A /* KeychainService.swift */; };
+		1DC42173FE04C30AE9C94775 /* PrivacyRedactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */; };
+		9B3AC4CC3D70B75CD48FA495 /* AppGroupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C99344F5375CEEE19384614 /* AppGroupStore.swift */; };
+		70420EEAAAD342FEADDEAA3A /* ColorHex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6687A0D1AA8AA29052DF280A /* ColorHex.swift */; };
+		3EC1E52A12EB98B4A033D839 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 44139D45A9609BE1FA41A363 /* Assets.xcassets */; };
+		614FB1DCE87F24FB44A706FD /* XiaobuShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D30F39D6A8B3FE54E8EAFB52 /* XiaobuWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3C29897D6C42C5EBDEB2B063 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A451451A819349C9B439F3A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D21C1D6B1E5C764D0C0DBD90;
+			remoteInfo = XiaobuShareExtension;
+		};
+		24F6E04CC72E741D5EDCC1BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A451451A819349C9B439F3A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E838454B38D66B65D121EE5C;
+			remoteInfo = XiaobuWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D906C47C28D270776AD111F0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				614FB1DCE87F24FB44A706FD /* XiaobuShareExtension.appex in Embed Foundation Extensions */,
+				D30F39D6A8B3FE54E8EAFB52 /* XiaobuWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIEngineProtocol.swift; sourceTree = "<group>"; };
+		DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIEngineRouter.swift; sourceTree = "<group>"; };
+		AF3C7F642F011F979CD39134 /* CloudMultimodalAIEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMultimodalAIEngine.swift; sourceTree = "<group>"; };
+		8EAAA24B81005951ED736DAD /* HybridAIEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HybridAIEngine.swift; sourceTree = "<group>"; };
+		9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceAIEngine.swift; sourceTree = "<group>"; };
+		8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryLiveActivityAttributes.swift; sourceTree = "<group>"; };
+		3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryModels.swift; sourceTree = "<group>"; };
+		E51A57D366F27B0FC7B3F71A /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyRedactor.swift; sourceTree = "<group>"; };
+		8C99344F5375CEEE19384614 /* AppGroupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroupStore.swift; sourceTree = "<group>"; };
+		6687A0D1AA8AA29052DF280A /* ColorHex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorHex.swift; sourceTree = "<group>"; };
+		A9064C0781F02C9FF6151511 /* XiaobuAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuAppIntents.swift; sourceTree = "<group>"; };
+		5DF9E3D6F7EFFC402CCC2924 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		46C5EA636F1DBD5AADB5CA31 /* PersonaEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaEngine.swift; sourceTree = "<group>"; };
+		51D35C9F7A8DC3C1B5274209 /* SystemIntegrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemIntegrationService.swift; sourceTree = "<group>"; };
+		2A869EC7FB0EBF3DB55C2F1B /* VoiceRecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecorderService.swift; sourceTree = "<group>"; };
+		280A9E3AE1992AE672A5D71F /* MemoryStoreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStoreViewModel.swift; sourceTree = "<group>"; };
+		3DCC019F63AB57B458F8E85C /* AskMemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskMemoryView.swift; sourceTree = "<group>"; };
+		0E421F29BF745C557438C7E1 /* CaptureSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSheetView.swift; sourceTree = "<group>"; };
+		3CEEF09BA8CA04A984CE8235 /* CollectionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionDetailView.swift; sourceTree = "<group>"; };
+		E8BFF2936D1FC0DEAB079E60 /* CollectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionsView.swift; sourceTree = "<group>"; };
+		4B4F4AB2FA1B6568C35D5C30 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		9CB146FEC8DC4A4D56CF8FF0 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		91CFEE3A67BCAF8339E0B767 /* MemoriesHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesHomeView.swift; sourceTree = "<group>"; };
+		A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryDetailView.swift; sourceTree = "<group>"; };
+		732371297C127AECB04E58DF /* SettingsAndEngineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAndEngineView.swift; sourceTree = "<group>"; };
+		48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSetupGuideView.swift; sourceTree = "<group>"; };
+		AEC6DBE08F9DEC2EA8E12BA1 /* XiaobuMemoryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuMemoryApp.swift; sourceTree = "<group>"; };
+		910A0926A1B0D0EBC7F7065A /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		8BBEF10E46BFB6790140F24A /* PickupCodeLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupCodeLiveActivity.swift; sourceTree = "<group>"; };
+		A7CD4B8A67829C87FD802494 /* XiaobuSuggestionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuSuggestionWidget.swift; sourceTree = "<group>"; };
+		DCB1CCC2D81BCECAAAECBB26 /* XiaobuWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XiaobuWidgetBundle.swift; sourceTree = "<group>"; };
+		1C996C39F4AAEF73B8FEB528 /* XiaobuMemory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = XiaobuMemory.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XiaobuShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = XiaobuWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		44139D45A9609BE1FA41A363 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		60FE145C0DE143D250BFCCDD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		761B146CCA97177B509BEAC6 /* XiaobuMemory.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = XiaobuMemory.entitlements; sourceTree = "<group>"; };
+		DBE1F023575756C687CECD4C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		38FB1DB9FE1350B1A2E455B0 /* XiaobuShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = XiaobuShareExtension.entitlements; sourceTree = "<group>"; };
+		6A9015D7BE2AD0E1ED8FE73E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		718585F32A0B1EB48642708C /* XiaobuWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = XiaobuWidgetExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		95268557F0B75B432658A8A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD31E70755D7D8A517DC7481 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A2417261FD756AE86104420 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				44C7E229889FE9D1BB841A79 /* Shared */,
+				CB8448781E91830EC51BEA88 /* XiaobuMemory */,
+				042618F5DE6B64BD354AFA95 /* XiaobuShareExtension */,
+				90169B4A7943FF7916385B64 /* XiaobuWidgetExtension */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1C996C39F4AAEF73B8FEB528 /* XiaobuMemory.app */,
+				0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */,
+				4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		44C7E229889FE9D1BB841A79 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0CE0212E5F63B714464FDA36 /* AI */,
+				75700BBBDA56F0CCC47C9473 /* LiveActivity */,
+				8D2B5F8DBA7BD59AD4ECAD99 /* Models */,
+				233145D92A2CE282CC751679 /* Security */,
+				9E0484BBB0899195A8CA7673 /* Storage */,
+				A6EE4EB737A0E4B5866E112A /* Utils */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		0CE0212E5F63B714464FDA36 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				A28BA88320C68C393F519BE4 /* AIEngineProtocol.swift */,
+				DA83FFA30EF396988ABA0AFE /* AIEngineRouter.swift */,
+				AF3C7F642F011F979CD39134 /* CloudMultimodalAIEngine.swift */,
+				8EAAA24B81005951ED736DAD /* HybridAIEngine.swift */,
+				9334E6FF3FC9F9781089A6F1 /* OnDeviceAIEngine.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		75700BBBDA56F0CCC47C9473 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				8BF3654E5FB3F1628413D542 /* MemoryLiveActivityAttributes.swift */,
+			);
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		8D2B5F8DBA7BD59AD4ECAD99 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3CAFF820E2BF380EB34361E4 /* MemoryModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		233145D92A2CE282CC751679 /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				E51A57D366F27B0FC7B3F71A /* KeychainService.swift */,
+				9FC8C34F654DB1D1BDE38933 /* PrivacyRedactor.swift */,
+			);
+			path = Security;
+			sourceTree = "<group>";
+		};
+		9E0484BBB0899195A8CA7673 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				8C99344F5375CEEE19384614 /* AppGroupStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		A6EE4EB737A0E4B5866E112A /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				6687A0D1AA8AA29052DF280A /* ColorHex.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		CB8448781E91830EC51BEA88 /* XiaobuMemory */ = {
+			isa = PBXGroup;
+			children = (
+				C8C4DCD8A4CD55DFA6ED86B3 /* Intents */,
+				065D6F6A452B2FBA79313607 /* Services */,
+				4B814E8E76F9D4983268570B /* ViewModels */,
+				B7AA28193A375FA172042676 /* Views */,
+				44139D45A9609BE1FA41A363 /* Assets.xcassets */,
+				60FE145C0DE143D250BFCCDD /* Info.plist */,
+				761B146CCA97177B509BEAC6 /* XiaobuMemory.entitlements */,
+				AEC6DBE08F9DEC2EA8E12BA1 /* XiaobuMemoryApp.swift */,
+			);
+			path = XiaobuMemory;
+			sourceTree = "<group>";
+		};
+		C8C4DCD8A4CD55DFA6ED86B3 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				A9064C0781F02C9FF6151511 /* XiaobuAppIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		065D6F6A452B2FBA79313607 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				5DF9E3D6F7EFFC402CCC2924 /* LiveActivityManager.swift */,
+				46C5EA636F1DBD5AADB5CA31 /* PersonaEngine.swift */,
+				51D35C9F7A8DC3C1B5274209 /* SystemIntegrationService.swift */,
+				2A869EC7FB0EBF3DB55C2F1B /* VoiceRecorderService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4B814E8E76F9D4983268570B /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				280A9E3AE1992AE672A5D71F /* MemoryStoreViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B7AA28193A375FA172042676 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3DCC019F63AB57B458F8E85C /* AskMemoryView.swift */,
+				0E421F29BF745C557438C7E1 /* CaptureSheetView.swift */,
+				3CEEF09BA8CA04A984CE8235 /* CollectionDetailView.swift */,
+				E8BFF2936D1FC0DEAB079E60 /* CollectionsView.swift */,
+				4B4F4AB2FA1B6568C35D5C30 /* Components.swift */,
+				9CB146FEC8DC4A4D56CF8FF0 /* MainTabView.swift */,
+				91CFEE3A67BCAF8339E0B767 /* MemoriesHomeView.swift */,
+				A31372D75DBB8528BA5182AA /* MemoryDetailView.swift */,
+				732371297C127AECB04E58DF /* SettingsAndEngineView.swift */,
+				48E9A47E2263D3ACE84224F2 /* ShortcutSetupGuideView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		042618F5DE6B64BD354AFA95 /* XiaobuShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				DBE1F023575756C687CECD4C /* Info.plist */,
+				910A0926A1B0D0EBC7F7065A /* ShareViewController.swift */,
+				38FB1DB9FE1350B1A2E455B0 /* XiaobuShareExtension.entitlements */,
+			);
+			path = XiaobuShareExtension;
+			sourceTree = "<group>";
+		};
+		90169B4A7943FF7916385B64 /* XiaobuWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				6A9015D7BE2AD0E1ED8FE73E /* Info.plist */,
+				8BBEF10E46BFB6790140F24A /* PickupCodeLiveActivity.swift */,
+				A7CD4B8A67829C87FD802494 /* XiaobuSuggestionWidget.swift */,
+				DCB1CCC2D81BCECAAAECBB26 /* XiaobuWidgetBundle.swift */,
+				718585F32A0B1EB48642708C /* XiaobuWidgetExtension.entitlements */,
+			);
+			path = XiaobuWidgetExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F7996F1A4D5AF72A7A322F56 /* XiaobuMemory */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D457A508D676386398ABE06 /* Build configuration list for PBXNativeTarget "XiaobuMemory" */;
+			buildPhases = (
+				82983B6D2689FCE969BA8190 /* Sources */,
+				95268557F0B75B432658A8A2 /* Frameworks */,
+				F08972AAE067DBE241253511 /* Resources */,
+				D906C47C28D270776AD111F0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4747D85A2814687152ED6A93 /* PBXTargetDependency */,
+				6C05500B775085C653FF9222 /* PBXTargetDependency */,
+			);
+			name = XiaobuMemory;
+			productName = XiaobuMemory;
+			productReference = 1C996C39F4AAEF73B8FEB528 /* XiaobuMemory.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D21C1D6B1E5C764D0C0DBD90 /* XiaobuShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D871F910222DF3CA94F936BC /* Build configuration list for PBXNativeTarget "XiaobuShareExtension" */;
+			buildPhases = (
+				5F4EBBC512F2E4344CB9A8C7 /* Sources */,
+				CD31E70755D7D8A517DC7481 /* Frameworks */,
+				A1331A5E2E672BB346A00AFE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XiaobuShareExtension;
+			productName = XiaobuShareExtension;
+			productReference = 0BF93F399BD6383559FF05B1 /* XiaobuShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E838454B38D66B65D121EE5C /* XiaobuWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36C97F58F3BBDD7DB627A7E1 /* Build configuration list for PBXNativeTarget "XiaobuWidgetExtension" */;
+			buildPhases = (
+				95F37DE734D8FB4C905B73DE /* Sources */,
+				9A2417261FD756AE86104420 /* Frameworks */,
+				9E5F3BE1C75B1277C594FCE4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XiaobuWidgetExtension;
+			productName = XiaobuWidgetExtension;
+			productReference = 4D165860E61C572CC012D678 /* XiaobuWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A451451A819349C9B439F3A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					F7996F1A4D5AF72A7A322F56 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					D21C1D6B1E5C764D0C0DBD90 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					E838454B38D66B65D121EE5C = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "XiaobuMemory" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				Base,
+			);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F7996F1A4D5AF72A7A322F56 /* XiaobuMemory */,
+				D21C1D6B1E5C764D0C0DBD90 /* XiaobuShareExtension */,
+				E838454B38D66B65D121EE5C /* XiaobuWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F08972AAE067DBE241253511 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EC1E52A12EB98B4A033D839 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1331A5E2E672BB346A00AFE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E5F3BE1C75B1277C594FCE4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		82983B6D2689FCE969BA8190 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4D6522850367BB705165D81 /* XiaobuAppIntents.swift in Sources */,
+				98CD9CE2FA443877E64B3780 /* LiveActivityManager.swift in Sources */,
+				001334FD8879480BCA919795 /* PersonaEngine.swift in Sources */,
+				2B99C298694DB7F73C5BF213 /* SystemIntegrationService.swift in Sources */,
+				E8709072AB3A4D92E77CB0B8 /* VoiceRecorderService.swift in Sources */,
+				397235D4865FA4D930A673F6 /* MemoryStoreViewModel.swift in Sources */,
+				4D22C533FAF2BB122FE956D0 /* AskMemoryView.swift in Sources */,
+				1166B8C6F06D35E999D9B5B1 /* CaptureSheetView.swift in Sources */,
+				27CC5DF6E1AB2CB808C20A87 /* CollectionDetailView.swift in Sources */,
+				C4EAD12BE890FEC914939180 /* CollectionsView.swift in Sources */,
+				D1C02CF1E002D1E49DD1132D /* Components.swift in Sources */,
+				448F23ACB805F802293DD067 /* MainTabView.swift in Sources */,
+				FED68473654C72FAD2B3ADBA /* MemoriesHomeView.swift in Sources */,
+				E95B9C943DB9ED5C286EC76F /* MemoryDetailView.swift in Sources */,
+				A78D7F1F02DC58B57BFF952D /* SettingsAndEngineView.swift in Sources */,
+				877AE39C42A60D909A80D7F2 /* ShortcutSetupGuideView.swift in Sources */,
+				38182B18555851EB544F74CC /* XiaobuMemoryApp.swift in Sources */,
+				6F40F23F6A5183E121A1F4B1 /* AIEngineProtocol.swift in Sources */,
+				B930968E4D0AB815BEF58833 /* AIEngineRouter.swift in Sources */,
+				50BB1D5E4870A712A19A8BC1 /* CloudMultimodalAIEngine.swift in Sources */,
+				2838660A65116127117F3752 /* HybridAIEngine.swift in Sources */,
+				C6F58C803CEF49691D86B87F /* OnDeviceAIEngine.swift in Sources */,
+				990A1A2A348B602EE3482265 /* MemoryLiveActivityAttributes.swift in Sources */,
+				A5728C1D3E4B84F74CB15F8A /* MemoryModels.swift in Sources */,
+				8BCD0974ED35ABA2F97D7CDE /* KeychainService.swift in Sources */,
+				40E819BDB21F63186786D58C /* PrivacyRedactor.swift in Sources */,
+				DEFC16B1EEE5A7C44A67C5DD /* AppGroupStore.swift in Sources */,
+				1767572DE98A37E63183EDF8 /* ColorHex.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F4EBBC512F2E4344CB9A8C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E8890386515C52D4DE8251DA /* ShareViewController.swift in Sources */,
+				63A5AC79E40537D0EB5B0881 /* AIEngineProtocol.swift in Sources */,
+				969AF7AAB64C1F3EF31AE931 /* AIEngineRouter.swift in Sources */,
+				9528EDE0ABD917B371BCBCA5 /* CloudMultimodalAIEngine.swift in Sources */,
+				252F3FD1879DB5B603248989 /* HybridAIEngine.swift in Sources */,
+				187375BB100476D9B57F5181 /* OnDeviceAIEngine.swift in Sources */,
+				EBAC643FC08389B7B70017C5 /* MemoryLiveActivityAttributes.swift in Sources */,
+				2785382DBFC5C5D5674FA5BB /* MemoryModels.swift in Sources */,
+				F0435DDBD1E3348460D628DF /* KeychainService.swift in Sources */,
+				16A66630C3BBD1957DDE906D /* PrivacyRedactor.swift in Sources */,
+				319A10108824854A1316330F /* AppGroupStore.swift in Sources */,
+				6CCF192E8273A039E123FB43 /* ColorHex.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95F37DE734D8FB4C905B73DE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4195704CEEACB911BD69C12B /* PickupCodeLiveActivity.swift in Sources */,
+				8C94337D21548D142F5FC904 /* XiaobuSuggestionWidget.swift in Sources */,
+				B63E0B87BDA09EC34A3A4A69 /* XiaobuWidgetBundle.swift in Sources */,
+				53BA74B655FBFF6597E22D1D /* AIEngineProtocol.swift in Sources */,
+				D15258E07016420D6FD33237 /* AIEngineRouter.swift in Sources */,
+				122B2EBCDD3B3541FAB85021 /* CloudMultimodalAIEngine.swift in Sources */,
+				CD1749DD1CBBC9F42396E18A /* HybridAIEngine.swift in Sources */,
+				402D8140FD05AAE124741333 /* OnDeviceAIEngine.swift in Sources */,
+				37F8E36A96DD0A46418C8EDF /* MemoryLiveActivityAttributes.swift in Sources */,
+				6DE6729DBD072C9514F6EDA1 /* MemoryModels.swift in Sources */,
+				4BABB683786E588607449466 /* KeychainService.swift in Sources */,
+				1DC42173FE04C30AE9C94775 /* PrivacyRedactor.swift in Sources */,
+				9B3AC4CC3D70B75CD48FA495 /* AppGroupStore.swift in Sources */,
+				70420EEAAAD342FEADDEAA3A /* ColorHex.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4747D85A2814687152ED6A93 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D21C1D6B1E5C764D0C0DBD90 /* XiaobuShareExtension */;
+			targetProxy = 3C29897D6C42C5EBDEB2B063 /* PBXContainerItemProxy */;
+		};
+		6C05500B775085C653FF9222 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E838454B38D66B65D121EE5C /* XiaobuWidgetExtension */;
+			targetProxy = 24F6E04CC72E741D5EDCC1BC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		855D4B0C75ECD556474FD8F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		4E74312DBBD620AE1CB5D771 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.10;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C9FC37883167ADDFD8525F8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = XiaobuMemory/XiaobuMemory.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuMemory/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		34767BCF7750AF6D55D3EE81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = XiaobuMemory/XiaobuMemory.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuMemory/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		9E0FAA1E0B1FA9BDA4F495B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = XiaobuShareExtension/XiaobuShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		23DD53897FF014D3EF682A07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = XiaobuShareExtension/XiaobuShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		15C8B1D7BBBD5AFB69B91840 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = XiaobuWidgetExtension/XiaobuWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuWidgetExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D63DA2BEB4DE06113FEB191A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = XiaobuWidgetExtension/XiaobuWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = XiaobuWidgetExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stigdj0916.xiaobumemory.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "XiaobuMemory" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				855D4B0C75ECD556474FD8F5 /* Debug */,
+				4E74312DBBD620AE1CB5D771 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6D457A508D676386398ABE06 /* Build configuration list for PBXNativeTarget "XiaobuMemory" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C9FC37883167ADDFD8525F8B /* Debug */,
+				34767BCF7750AF6D55D3EE81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D871F910222DF3CA94F936BC /* Build configuration list for PBXNativeTarget "XiaobuShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E0FAA1E0B1FA9BDA4F495B2 /* Debug */,
+				23DD53897FF014D3EF682A07 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		36C97F58F3BBDD7DB627A7E1 /* Build configuration list for PBXNativeTarget "XiaobuWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				15C8B1D7BBBD5AFB69B91840 /* Debug */,
+				D63DA2BEB4DE06113FEB191A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3A451451A819349C9B439F3A /* Project object */;
+}

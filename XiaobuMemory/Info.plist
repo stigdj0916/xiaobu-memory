@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>小布记忆</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.stigdj0916.xiaobumemory</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>xiaobumemory</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>小布记忆需要日历权限，以便将识别到的会议、航班与行程一键写入系统日历。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>小布记忆需要相机权限，以便拍摄纸质小票、名片或资料进行一键闪记。</string>
+	<key>NSContactsUsageDescription</key>
+	<string>小布记忆需要通讯录权限，以便将识别出的名片联系人一键保存。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>小布记忆需要麦克风权限，以支持长按触发「随口记」语音灵感闪记。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>小布记忆需要相册权限，以选择屏幕截图或多图帖子进行 OCR 与智能摘要。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>小布记忆需要提醒事项权限，以便将识别出的待办一键加入系统提醒事项。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>小布记忆需要语音识别权限，将你的「随口记」语音实时转换为结构化笔记。</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
